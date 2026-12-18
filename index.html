@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202633">
+<meta name="description" content="پیگیری شخصی پروژه ۹۰ روزه و عادت‌های هفتگی">
+<link rel="manifest" href="manifest.webmanifest">
+<title>پروژه ۹۰ روزه</title>
+<style>
+:root{--ink:#202633;--muted:#687386;--bg:#f5f6f8;--card:#fff;--line:#e1e5eb;--accent:#dff36b;--blue:#dce9ff;--green:#e6f2de;--purple:#eee4fa;--orange:#ffead8;--teal:#ddf2ec;--pink:#fbe3e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:22px 16px 18px;border-radius:0 0 24px 24px}
+.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#dce2ed;font-size:13px}
+.pill{background:var(--accent);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:bold;font-size:12px;white-space:nowrap}
+main{max-width:980px;margin:16px auto;padding:0 12px 40px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.btn{border:0;border-radius:12px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit;font-size:13px;box-shadow:0 1px 3px #1d27331a;cursor:pointer}
+button.primary{background:var(--ink);color:white}button:active{transform:scale(.98)}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);margin:12px 0}
+.section{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
+.section-head{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.section-head h2{font-size:16px;margin:0}
+.section-head small{color:#4d596b;font-size:12px}
+.section-body{padding:0 12px 12px}
+.task{border:1px solid var(--line);border-radius:13px;margin:10px 0;overflow:hidden}
+.task-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:#fafbfc}
+.task-name{font-weight:bold;font-size:14px}
+.target{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress{font-size:12px;font-weight:bold;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 9px;white-space:nowrap}
+.grid-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:5px}
+.week-grid{display:grid;grid-template-columns:repeat(13,62px);gap:4px;padding:9px;min-width:max-content}
+.week{width:62px;border:1px solid var(--line);border-radius:9px;padding:5px 3px;text-align:center;background:#fff}
+.week strong{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.days{display:grid;grid-template-columns:1fr;gap:2px}
+.dayline{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:9px;color:var(--muted);min-height:20px}
+.day{appearance:none;width:15px;height:15px;flex:0 0 15px;border:1px solid #aeb8c7;border-radius:4px;background:white;padding:0;box-shadow:none;min-width:0}
+
+.day.checked{background:var(--ink);border-color:var(--ink);position:relative}
+.day.checked:after{content:"✓";color:var(--accent);font-weight:bold;font-size:12px;line-height:1;display:block}
+.week-count{font-size:9px;color:var(--muted);margin-top:4px}
+details.foods{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+details.foods summary{padding:14px;font-weight:bold;cursor:pointer;background:var(--pink)}
+.food-help{font-size:12px;color:var(--muted);padding:10px 13px 0}
+.food-row{padding:8px 12px;border-top:1px solid var(--line)}
+.food-title{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:bold;margin-bottom:6px}
+.food-weeks{display:grid;grid-template-columns:repeat(13,62px);gap:3px}
+.food-week{width:62px;border:1px solid var(--line);border-radius:7px;padding:4px 3px;text-align:center}
+.food-week span{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}
+.food-week .day{width:100%;max-width:22px}
+.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+textarea{width:100%;min-height:75px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
+small.muted{color:var(--muted)}
+@media(max-width:620px){
+ header{padding:18px 13px 16px}.head{align-items:flex-start}h1{font-size:19px}
+ .week-grid{gap:4px;padding:6px}.week{padding:4px 3px;border-radius:6px}.week strong{font-size:9px;margin-bottom:4px}
+ .days{gap:2px}.day{border-radius:3px;width:14px;height:14px;flex-basis:14px}.dayline{font-size:9px;min-height:18px}.day.checked:after{font-size:10px}.week-count{font-size:8px}
+ .section-head h2{font-size:14px}.task-top{padding:8px}.task-name{font-size:13px}.target{font-size:11px}
+ .food-weeks{gap:2px}.food-week{padding:3px 0}.food-week span{font-size:8px}.food-week .day{max-width:100%;width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>پروژه ۹۰ روزه</h1><p>پیگیری روزانه و مشاهده پیشرفت در ۱۳ هفته</p></div><span class="pill">۱ دی تا ۲۹ اسفند ۱۴۰۵</span></div></header>
+<main>
+<div class="toolbar">
+<button class="primary" id="installBtn" hidden>نصب روی گوشی</button>
+<button id="exportBtn">خروجی پشتیبان</button>
+<button id="importBtn">بازیابی پشتیبان</button>
+<input id="importFile" type="file" accept="application/json" hidden>
+<button id="resetBtn">پاک‌کردن تیک‌ها</button>
+</div>
+<div class="note">هر خانه یک روز از همان هفته است. برای ثبت، روی خانه بزن. روزهای انجام‌نشده را خالی بگذار؛ لازم نیست هفته کامل باشد. تغییرات به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</div>
+<div id="app"></div>
+<details class="foods" id="foodsDetails">
+<summary>پیگیری جداگانه خوراکی‌های موردنظر برای حذف یا محدودکردن</summary>
+<div class="food-help">هر خانه یعنی آن خوراکی را در آن روز مصرف نکرده‌ای. این بخش جدا از هدف «تغذیه سالم» است.</div>
+<div id="foodTracker"></div>
+</details>
+<div class="section" style="padding:13px">
+  <div class="section-head" style="padding:0 0 9px"><h2>یادداشت‌های شخصی</h2><small>اختیاری</small></div>
+  <textarea id="notes" placeholder="یادداشت، تغییر هدف یا نکته‌ای که می‌خواهی ثبت کنی..."></textarea>
+</div>
+<div class="note">پیشنهاد: هر چند وقت یک‌بار از اطلاعاتت خروجی پشتیبان بگیر. اطلاعات در حافظه مرورگر همین دستگاه نگهداری می‌شود و با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</div>
+<div class="footer-actions"><button id="backupBtn" class="primary">ذخیره فایل پشتیبان</button></div>
+</main>
+<script>
+const tasks = [
+ {id:"programming",name:"یادگیری برنامه‌نویسی",target:4,unit:"روز در هفته",detail:"Angular، React / Next.js و تمرین پروژه‌ای",color:"var(--blue)"},
+ {id:"english",name:"یادگیری زبان انگلیسی",target:4,unit:"روز در هفته",detail:"درس، تمرین و مرور",color:"var(--purple)"},
+ {id:"gym",name:"بدنسازی",target:3,unit:"روز در هفته",detail:"جلسات تمرین مقاومتی",color:"var(--green)"},
+ {id:"cardio",name:"هوازی",target:2,unit:"روز در هفته",detail:"پیاده‌روی، دوچرخه یا هوازی",color:"var(--orange)"},
+ {id:"gymivo",name:"کار روی Gymivo",target:3,unit:"روز در هفته",detail:"توسعه، تست، محتوا و بازاریابی",color:"var(--teal)"},
+ {id:"reading",name:"مطالعه کتاب",target:2,unit:"روز در هفته",detail:"مطالعه و یادداشت‌برداری",color:"var(--blue)"},
+ {id:"healthy",name:"تغذیه سالم",target:5,unit:"روز در هفته",detail:"انتخاب غذای سالم و رعایت چارچوب رژیم",color:"var(--green)"},
+ {id:"sugarfree",name:"پرهیز از خوراکی‌های قندی",target:7,unit:"روز در هفته",detail:"روزهای بدون خوراکی‌های فهرست‌شده",color:"var(--pink)"}
+];
+const foods=["بیسکویت","قند و شکر","پولکی و نبات","شکلات","شیرینی","نوشابه","بستنی"];
+const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+const KEY="90day-tracker-v1";
+let state={checks:{},foodChecks:{},notes:""};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");state={...state,...x}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function count(arr){return arr.filter(Boolean).length}
+function taskWeek(id,w){return state.checks[id]?.[w]||Array(7).fill(false)}
+function toggleTask(id,w,d){if(!state.checks[id])state.checks[id]=[];let a=taskWeek(id,w).slice();a[d]=!a[d];state.checks[id][w]=a;save();render()}
+function taskCard(t){
+ let weeks=Array.from({length:13},(_,w)=>{let a=taskWeek(t.id,w);return `<div class="week"><strong>هفته ${w+1}</strong><div class="days">${a.map((v,d)=>`<div class="dayline"><span>${["ش","ی","د","س","چ","پ","ج"][d]}</span><button class="day ${v?'checked':''}" aria-label="هفته ${w+1}، ${days[d]}" title="${days[d]}" data-task="${t.id}" data-week="${w}" data-day="${d}"></button></div>`).join("")}</div><div class="week-count">${count(a)}/${t.target}</div></div>`}).join("");
+ let total=Array.from({length:13},(_,w)=>count(taskWeek(t.id,w))).reduce((a,b)=>a+b,0);
+ return `<section class="task"><div class="task-top" style="background:${t.color}"><div><div class="task-name">${t.name}</div><div class="target">${t.detail}</div></div><span class="progress">${total} روز ثبت‌شده</span></div><div class="task-top" style="background:#fff"><span class="target">هدف: ${t.target} ${t.unit}</span><span class="target">هر ستون کوچک = یک روز</span></div><div class="grid-scroll"><div class="week-grid">${weeks}</div></div></section>`;
+}
+function foodWeek(id,w){return state.foodChecks[id]?.[w]||Array(7).fill(false)}
+function renderFoods(){
+ document.getElementById("foodTracker").innerHTML=foods.map((f,i)=>{
+ let id="food"+i;let weeks=Array.from({length:13},(_,w)=>{let a=foodWeek(id,w);return `<div class="food-week"><span>ه${w+1}</span><button class="day ${a[0]?'checked':''}" data-food="${id}" data-week="${w}" data-day="0" aria-label="${f} هفته ${w+1} شنبه"></button><div style="font-size:9px;color:#687386">${count(a)}/۷</div></div>`}).join("");
+ // The food-specific daily checkboxes are rendered in a compact seven-day strip per week.
+ weeks=Array.from({length:13},(_,w)=>{let a=foodWeek(id,w);return `<div class="food-week"><span>ه${w+1}</span><div class="days">${a.map((v,d)=>`<div class="dayline"><span>${["ش","ی","د","س","چ","پ","ج"][d]}</span><button class="day ${v?'checked':''}" data-food="${id}" data-week="${w}" data-day="${d}" title="${days[d]}" aria-label="${f}، هفته ${w+1}، ${days[d]}"></button></div>`).join("")}</div><div style="font-size:9px;color:#687386">${count(a)}/۷</div></div>`}).join("");
+ return `<div class="food-row"><div class="food-title"><span>${f}</span><span class="muted">روزهای بدون مصرف</span></div><div class="grid-scroll"><div class="food-weeks" style="min-width:850px">${weeks}</div></div></div>`;
+ }).join("");
+}
+function render(){
+ document.getElementById("app").innerHTML=tasks.map(t=>`<div class="section"><div class="section-head" style="background:${t.color}"><h2>${t.name}</h2><small>هدف ${t.target} ${t.unit}</small></div><div class="section-body">${taskCard(t)}</div></div>`).join("");
+ renderFoods();
+ document.getElementById("notes").value=state.notes||"";
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.task!==undefined)toggleTask(b.dataset.task,+b.dataset.week,+b.dataset.day);
+ if(b.dataset.food!==undefined){let {food,w,d}= {food:b.dataset.food,w:+b.dataset.week,d:+b.dataset.day};if(!state.foodChecks[food])state.foodChecks[food]=[];let a=foodWeek(food,w).slice();a[d]=!a[d];state.foodChecks[food][w]=a;save();renderFoods()}
+});
+document.getElementById("notes").addEventListener("input",e=>{state.notes=e.target.value;save()});
+function downloadBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="90day-tracker-backup.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("exportBtn").onclick=downloadBackup;document.getElementById("backupBtn").onclick=downloadBackup;
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{state={...state,...JSON.parse(await f.text())};save();render();alert("اطلاعات بازیابی شد.")}catch(err){alert("فایل پشتیبان معتبر نیست.")}e.target.value=""};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("فقط تیک‌های فعالیت‌ها و خوراکی‌ها پاک شوند؟ یادداشت‌ها باقی می‌مانند.")){state.checks={};state.foodChecks={};save();render()}};
+load();render();
+let deferredPrompt;const installBtn=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
+installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true};
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
