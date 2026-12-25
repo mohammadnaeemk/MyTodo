@@ -1,144 +1,1252 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#202633">
-<meta name="description" content="پیگیری شخصی پروژه ۹۰ روزه و عادت‌های هفتگی">
-<link rel="manifest" href="manifest.webmanifest">
-<title>پروژه ۹۰ روزه</title>
-<style>
-:root{--ink:#202633;--muted:#687386;--bg:#f5f6f8;--card:#fff;--line:#e1e5eb;--accent:#dff36b;--blue:#dce9ff;--green:#e6f2de;--purple:#eee4fa;--orange:#ffead8;--teal:#ddf2ec;--pink:#fbe3e8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.6}
-header{background:var(--ink);color:#fff;padding:22px 16px 18px;border-radius:0 0 24px 24px}
-.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#dce2ed;font-size:13px}
-.pill{background:var(--accent);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:bold;font-size:12px;white-space:nowrap}
-main{max-width:980px;margin:16px auto;padding:0 12px 40px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button,.btn{border:0;border-radius:12px;padding:10px 13px;background:#fff;color:var(--ink);font:inherit;font-size:13px;box-shadow:0 1px 3px #1d27331a;cursor:pointer}
-button.primary{background:var(--ink);color:white}button:active{transform:scale(.98)}
-.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);margin:12px 0}
-.section{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
-.section-head{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.section-head h2{font-size:16px;margin:0}
-.section-head small{color:#4d596b;font-size:12px}
-.section-body{padding:0 12px 12px}
-.task{border:1px solid var(--line);border-radius:13px;margin:10px 0;overflow:hidden}
-.task-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;background:#fafbfc}
-.task-name{font-weight:bold;font-size:14px}
-.target{font-size:12px;color:var(--muted);white-space:nowrap}
-.progress{font-size:12px;font-weight:bold;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 9px;white-space:nowrap}
-.grid-scroll{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:5px}
-.week-grid{display:grid;grid-template-columns:repeat(13,62px);gap:4px;padding:9px;min-width:max-content}
-.week{width:62px;border:1px solid var(--line);border-radius:9px;padding:5px 3px;text-align:center;background:#fff}
-.week strong{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
-.days{display:grid;grid-template-columns:1fr;gap:2px}
-.dayline{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:9px;color:var(--muted);min-height:20px}
-.day{appearance:none;width:15px;height:15px;flex:0 0 15px;border:1px solid #aeb8c7;border-radius:4px;background:white;padding:0;box-shadow:none;min-width:0}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A beautiful 3-month personal task manager with goal tracking.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Quarter — 3‑Month Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg0:#070b16; --bg1:#101a30; --bg2:#1a2742;
+      --glass:rgba(255,255,255,.10); --glass-strong:rgba(255,255,255,.16);
+      --glass-border:rgba(255,255,255,.22); --glass-border-soft:rgba(255,255,255,.10);
+      --text:#f5f7fb; --muted:rgba(235,241,255,.68); --muted2:rgba(235,241,255,.48);
+      --accent:#7dd3ff; --accent2:#a78bfa; --good:#4ade80; --warn:#fbbf24; --danger:#fb7185;
+      --shadow:0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25);
+      --radius:22px; --radius-sm:14px; --radius-xs:10px;
+      --blur:22px;
+      --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:var(--font); color:var(--text); background:var(--bg0);
+      line-height:1.45; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+      padding-bottom:env(safe-area-inset-bottom);
+    }
+    /* Ambient background */
+    .ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+      radial-gradient(1200px 700px at 10% -10%, #3b4f8f 0%, transparent 60%),
+      radial-gradient(900px 600px at 90% 10%, #5b2d6e 0%, transparent 55%),
+      radial-gradient(800px 700px at 50% 110%, #0f6a5a 0%, transparent 55%),
+      linear-gradient(180deg,#0a1020 0%, #0c1426 45%, #09111d 100%);}
+    .orb{position:absolute;border-radius:50%;filter:blur(10px);opacity:.55;mix-blend-mode:screen;animation:float 18s ease-in-out infinite}
+    .orb.a{width:420px;height:420px;left:-80px;top:120px;background:radial-gradient(circle at 30% 30%,#9fd7ff,#3a63d8 60%,transparent 70%);animation-duration:22s}
+    .orb.b{width:360px;height:360px;right:-60px;top:60px;background:radial-gradient(circle at 30% 30%,#e6b3ff,#7c3aed 60%,transparent 70%);animation-duration:19s;animation-delay:-5s}
+    .orb.c{width:320px;height:320px;left:35%;bottom:5%;background:radial-gradient(circle at 30% 30%,#9fffe0,#10b981 60%,transparent 70%);animation-duration:24s;animation-delay:-9s}
+    @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(30px,-25px,0) scale(1.04)}66%{transform:translate3d(-20px,20px,0) scale(.97)}}
+    .noise{position:fixed;inset:0;z-index:-1;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
 
-.day.checked{background:var(--ink);border-color:var(--ink);position:relative}
-.day.checked:after{content:"✓";color:var(--accent);font-weight:bold;font-size:12px;line-height:1;display:block}
-.week-count{font-size:9px;color:var(--muted);margin-top:4px}
-details.foods{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
-details.foods summary{padding:14px;font-weight:bold;cursor:pointer;background:var(--pink)}
-.food-help{font-size:12px;color:var(--muted);padding:10px 13px 0}
-.food-row{padding:8px 12px;border-top:1px solid var(--line)}
-.food-title{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:bold;margin-bottom:6px}
-.food-weeks{display:grid;grid-template-columns:repeat(13,62px);gap:3px}
-.food-week{width:62px;border:1px solid var(--line);border-radius:7px;padding:4px 3px;text-align:center}
-.food-week span{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}
-.food-week .day{width:100%;max-width:22px}
-.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-textarea{width:100%;min-height:75px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
-small.muted{color:var(--muted)}
-@media(max-width:620px){
- header{padding:18px 13px 16px}.head{align-items:flex-start}h1{font-size:19px}
- .week-grid{gap:4px;padding:6px}.week{padding:4px 3px;border-radius:6px}.week strong{font-size:9px;margin-bottom:4px}
- .days{gap:2px}.day{border-radius:3px;width:14px;height:14px;flex-basis:14px}.dayline{font-size:9px;min-height:18px}.day.checked:after{font-size:10px}.week-count{font-size:8px}
- .section-head h2{font-size:14px}.task-top{padding:8px}.task-name{font-size:13px}.target{font-size:11px}
- .food-weeks{gap:2px}.food-week{padding:3px 0}.food-week span{font-size:8px}.food-week .day{max-width:100%;width:100%}
-}
-</style>
+    .app{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+    /* Glass primitives */
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+      backdrop-filter:saturate(140%) blur(var(--blur)); -webkit-backdrop-filter:saturate(140%) blur(var(--blur));
+      border:1px solid var(--glass-border); box-shadow:var(--shadow);
+      border-radius:var(--radius);
+    }
+    .glass-soft{
+      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+      backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%);
+      border:1px solid var(--glass-border-soft); border-radius:var(--radius-sm);
+    }
+
+    /* Top bar */
+    .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(125,211,255,.55),rgba(167,139,250,.55));
+      border:1px solid rgba(255,255,255,.35); box-shadow:0 8px 24px rgba(124,140,255,.35), inset 0 1px 0 rgba(255,255,255,.6);
+      font-size:24px; flex:0 0 auto;
+    }
+    .brand h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+    .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    /* Buttons */
+    .btn{
+      appearance:none;border:1px solid rgba(255,255,255,.22); color:var(--text);
+      background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));
+      padding:10px 16px;border-radius:12px;font:inherit;font-size:13px;font-weight:600;
+      cursor:pointer; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      transition:transform .18s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow:0 2px 8px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.25);
+      white-space:nowrap; display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.12));box-shadow:0 6px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.3)}
+    .btn:active{transform:translateY(0) scale(.98)}
+    .btn.primary{
+      background:linear-gradient(180deg,rgba(125,211,255,.75),rgba(96,165,250,.55));
+      border-color:rgba(160,220,255,.7); color:#052033;
+      box-shadow:0 6px 20px rgba(96,165,250,.35), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .btn.primary:hover{background:linear-gradient(180deg,rgba(145,225,255,.85),rgba(120,185,255,.65))}
+    .btn.danger{background:linear-gradient(180deg,rgba(251,113,133,.28),rgba(251,113,133,.12));border-color:rgba(251,113,133,.35);color:#ffdbe1}
+    .btn.ghost{background:transparent;border-color:rgba(255,255,255,.14);box-shadow:none}
+    .btn.sm{padding:7px 11px;font-size:12px;border-radius:10px}
+    .btn.icon{padding:9px 10px;min-width:38px;justify-content:center}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+    .stat{padding:18px 18px 16px;position:relative;overflow:hidden}
+    .stat .label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+    .stat .value{font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+    .stat .glow{position:absolute;right:-10px;top:-10px;width:90px;height:90px;border-radius:50%;filter:blur(18px);opacity:.7}
+    @media(max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px}.stat .value{font-size:24px}}
+
+    /* Layout */
+    .main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+    @media(max-width:1020px){.main-grid{grid-template-columns:1fr}}
+    .panel{padding:20px}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+    .panel-title{margin:0;font-size:20px;font-weight:750;letter-spacing:-.01em}
+    .panel-sub{margin:5px 0 0;font-size:13px;color:var(--muted)}
+
+    /* Quarter meta */
+    .quarter-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+      font-size:12px;color:var(--muted);font-weight:500;
+    }
+    .pill b{color:var(--text)}
+    .pill.accent{background:rgba(125,211,255,.14);border-color:rgba(125,211,255,.28);color:#d7f2ff}
+
+    /* Progress bar */
+    .progress-track{height:10px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+    .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#6ee7ff,#7c9cff,#a78bfa);box-shadow:0 0 16px rgba(125,211,255,.5);transition:width .6s cubic-bezier(.22,1,.36,1);min-width:0}
+    .progress-fill.green{background:linear-gradient(90deg,#6ee7a8,#34d399,#10b981);box-shadow:0 0 16px rgba(52,211,153,.45)}
+
+    /* Task list */
+    .task-list{display:flex;flex-direction:column;gap:14px}
+    .task-card{padding:16px;transition:transform .2s ease, box-shadow .2s ease}
+    .task-card:hover{transform:translateY(-2px)}
+    .task-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .task-name-wrap{display:flex;gap:12px;align-items:flex-start;min-width:0}
+    .task-icon{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .task-title{font-size:16px;font-weight:700;margin:0;line-height:1.25;word-wrap:break-word}
+    .task-desc{font-size:12px;color:var(--muted);margin-top:4px}
+    .task-actions{display:flex;gap:6px;flex:0 0 auto}
+    .task-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .mini{font-size:11px;color:var(--muted);background:rgba(255,255,255,.07);padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08)}
+    .mini strong{color:var(--text)}
+
+    /* Week tracker */
+    .weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+    @media(max-width:900px){.weeks{grid-template-columns:repeat(7,minmax(0,1fr))}}
+    @media(max-width:560px){.weeks{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}}
+    .week-cell{
+      background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.08);border-radius:12px;
+      padding:8px 4px 7px;text-align:center;min-width:0;
+    }
+    .week-label{font-size:9px;color:var(--muted2);font-weight:700;letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
+    .week-dots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;justify-items:center;padding:0 2px;margin-bottom:6px;min-height:34px;align-content:start}
+    .week-dots.many{grid-template-columns:repeat(4,1fr)}
+    .dot{
+      width:14px;height:14px;border-radius:5px;border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.06);cursor:pointer;padding:0;appearance:none;
+      transition:all .18s cubic-bezier(.2,.8,.2,1);position:relative;
+      box-shadow:inset 0 1px 2px rgba(0,0,0,.2);
+    }
+    .dot:hover{transform:scale(1.18);border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14)}
+    .dot.done{background:linear-gradient(180deg,#8ee8ff,#5aa9ff);border-color:#b8ecff;box-shadow:0 0 10px rgba(125,211,255,.55), inset 0 1px 0 rgba(255,255,255,.7)}
+    .dot.done::after{content:'';position:absolute;inset:3px;border-radius:2px;background:rgba(255,255,255,.55)}
+    .dot:active{transform:scale(.92)}
+    .week-count{font-size:9px;color:var(--muted);font-weight:600}
+    .week-count.hit{color:#9be7b0}
+
+    /* Empty state */
+    .empty{padding:36px 22px;text-align:center}
+    .empty .big{font-size:42px;margin-bottom:10px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.3))}
+    .empty h3{margin:0 0 8px;font-size:20px}
+    .empty p{margin:0 auto 18px;color:var(--muted);max-width:420px;font-size:14px}
+    .empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+    /* Savings goal */
+    .goal-hero{padding:18px;margin-bottom:14px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .goal-amount{font-size:28px;font-weight:800;letter-spacing:-.02em}
+    .goal-amount span{font-size:14px;color:var(--muted);font-weight:600;margin-left:6px}
+    .goal-target{font-size:13px;color:var(--muted);margin-top:4px}
+    .ring-wrap{width:110px;height:110px;position:relative;flex:0 0 auto}
+    .ring-wrap svg{transform:rotate(-90deg)}
+    .ring-center{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800}
+    .goal-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .goal-form .full{grid-column:1/-1}
+    .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:600}
+    .input{
+      width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+      background:rgba(10,16,30,.35);color:var(--text);font:inherit;font-size:14px;
+      outline:none;transition:border-color .2s, box-shadow .2s;min-width:0;
+      box-shadow:inset 0 1px 4px rgba(0,0,0,.2);
+    }
+    .input:focus{border-color:rgba(125,211,255,.6);box-shadow:0 0 0 3px rgba(125,211,255,.12), inset 0 1px 4px rgba(0,0,0,.2)}
+    .input::placeholder{color:rgba(235,241,255,.28)}
+    select.input{cursor:pointer}
+    select.input option{background:#18233a;color:#fff}
+    .contrib-list{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;padding-right:4px}
+    .contrib{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;font-size:13px}
+    .contrib .amt{font-weight:700;color:#9be7b0}
+    .contrib .date{color:var(--muted);font-size:12px}
+    .contrib .del{background:none;border:0;color:rgba(255,255,255,.4);cursor:pointer;font-size:16px;padding:4px;line-height:1;border-radius:6px}
+    .contrib .del:hover{color:#fb7185;background:rgba(251,113,133,.1)}
+
+    /* Chart */
+    .chart-wrap{margin-top:16px;padding:14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)}
+    .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+    .chart-title{font-size:13px;font-weight:700}
+    .chart-sub{font-size:11px;color:var(--muted)}
+    .chart-svg{width:100%;height:180px;display:block}
+    .chart-empty{height:160px;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:10px}
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(6,10,20,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;
+    }
+    .modal{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;animation:pop .28s cubic-bezier(.2,.9,.2,1)}
+    .modal.wide{width:min(760px,100%)}
+    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .modal h2{margin:0;font-size:22px;letter-spacing:-.01em}
+    .modal p{color:var(--muted);font-size:14px;margin:8px 0 0}
+    .modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-grid .full{grid-column:1/-1}
+    @media(max-width:620px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+    .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+    .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+    .divider{height:1px;background:rgba(255,255,255,.1);margin:16px 0}
+
+    /* Install banner */
+    .install-banner{margin-bottom:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+      background:linear-gradient(135deg,rgba(125,211,255,.18),rgba(167,139,250,.14));border-color:rgba(150,200,255,.28)}
+    .install-banner .txt{display:flex;gap:12px;align-items:flex-start}
+    .install-banner .ic{font-size:26px;line-height:1}
+    .install-banner h3{margin:0;font-size:15px}
+    .install-banner p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+
+    /* Footer */
+    .footer{margin-top:26px;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    .footer .credit{font-size:13px;color:var(--muted);line-height:1.7}
+    .footer .credit strong{color:var(--text)}
+    .footer .credit a{color:#aeddff;text-decoration:none}
+    .footer .credit a:hover{text-decoration:underline}
+    .footer .meta{font-size:12px;color:var(--muted2);text-align:right}
+
+    /* Toast */
+    .toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:200;pointer-events:none;width:min(520px,calc(100vw - 32px))}
+    .toast{pointer-events:auto;padding:12px 16px;border-radius:14px;background:rgba(30,40,60,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px;font-weight:500;text-align:center;animation:toastIn .25s ease, toastOut .25s ease 2.6s forwards}
+    @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+    /* Segmented control */
+    .seg{display:inline-flex;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:3px;gap:3px}
+    .seg button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+    .seg button.active{background:rgba(255,255,255,.16);color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+    /* Utilities */
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .spacer{flex:1}
+    .muted{color:var(--muted)}
+    .mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}
+    [v-cloak]{display:none}
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+  </style>
 </head>
 <body>
-<header><div class="head"><div><h1>پروژه ۹۰ روزه</h1><p>پیگیری روزانه و مشاهده پیشرفت در ۱۳ هفته</p></div><span class="pill">۱ دی تا ۲۹ اسفند ۱۴۰۵</span></div></header>
-<main>
-<div class="toolbar">
-<button class="primary" id="installBtn" hidden>نصب روی گوشی</button>
-<button id="exportBtn">خروجی پشتیبان</button>
-<button id="importBtn">بازیابی پشتیبان</button>
-<input id="importFile" type="file" accept="application/json" hidden>
-<button id="resetBtn">پاک‌کردن تیک‌ها</button>
-</div>
-<div class="note">هر خانه یک روز از همان هفته است. برای ثبت، روی خانه بزن. روزهای انجام‌نشده را خالی بگذار؛ لازم نیست هفته کامل باشد. تغییرات به‌صورت خودکار روی همین دستگاه ذخیره می‌شوند.</div>
-<div id="app"></div>
-<details class="foods" id="foodsDetails">
-<summary>پیگیری جداگانه خوراکی‌های موردنظر برای حذف یا محدودکردن</summary>
-<div class="food-help">هر خانه یعنی آن خوراکی را در آن روز مصرف نکرده‌ای. این بخش جدا از هدف «تغذیه سالم» است.</div>
-<div id="foodTracker"></div>
-</details>
-<div class="section" style="padding:13px">
-  <div class="section-head" style="padding:0 0 9px"><h2>یادداشت‌های شخصی</h2><small>اختیاری</small></div>
-  <textarea id="notes" placeholder="یادداشت، تغییر هدف یا نکته‌ای که می‌خواهی ثبت کنی..."></textarea>
-</div>
-<div class="note">پیشنهاد: هر چند وقت یک‌بار از اطلاعاتت خروجی پشتیبان بگیر. اطلاعات در حافظه مرورگر همین دستگاه نگهداری می‌شود و با پاک‌کردن داده‌های مرورگر ممکن است از بین برود.</div>
-<div class="footer-actions"><button id="backupBtn" class="primary">ذخیره فایل پشتیبان</button></div>
-</main>
-<script>
-const tasks = [
- {id:"programming",name:"یادگیری برنامه‌نویسی",target:4,unit:"روز در هفته",detail:"Angular، React / Next.js و تمرین پروژه‌ای",color:"var(--blue)"},
- {id:"english",name:"یادگیری زبان انگلیسی",target:4,unit:"روز در هفته",detail:"درس، تمرین و مرور",color:"var(--purple)"},
- {id:"gym",name:"بدنسازی",target:3,unit:"روز در هفته",detail:"جلسات تمرین مقاومتی",color:"var(--green)"},
- {id:"cardio",name:"هوازی",target:2,unit:"روز در هفته",detail:"پیاده‌روی، دوچرخه یا هوازی",color:"var(--orange)"},
- {id:"gymivo",name:"کار روی Gymivo",target:3,unit:"روز در هفته",detail:"توسعه، تست، محتوا و بازاریابی",color:"var(--teal)"},
- {id:"reading",name:"مطالعه کتاب",target:2,unit:"روز در هفته",detail:"مطالعه و یادداشت‌برداری",color:"var(--blue)"},
- {id:"healthy",name:"تغذیه سالم",target:5,unit:"روز در هفته",detail:"انتخاب غذای سالم و رعایت چارچوب رژیم",color:"var(--green)"},
- {id:"sugarfree",name:"پرهیز از خوراکی‌های قندی",target:7,unit:"روز در هفته",detail:"روزهای بدون خوراکی‌های فهرست‌شده",color:"var(--pink)"}
-];
-const foods=["بیسکویت","قند و شکر","پولکی و نبات","شکلات","شیرینی","نوشابه","بستنی"];
-const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
-const KEY="90day-tracker-v1";
-let state={checks:{},foodChecks:{},notes:""};
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"{}");state={...state,...x}}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function count(arr){return arr.filter(Boolean).length}
-function taskWeek(id,w){return state.checks[id]?.[w]||Array(7).fill(false)}
-function toggleTask(id,w,d){if(!state.checks[id])state.checks[id]=[];let a=taskWeek(id,w).slice();a[d]=!a[d];state.checks[id][w]=a;save();render()}
-function taskCard(t){
- let weeks=Array.from({length:13},(_,w)=>{let a=taskWeek(t.id,w);return `<div class="week"><strong>هفته ${w+1}</strong><div class="days">${a.map((v,d)=>`<div class="dayline"><span>${["ش","ی","د","س","چ","پ","ج"][d]}</span><button class="day ${v?'checked':''}" aria-label="هفته ${w+1}، ${days[d]}" title="${days[d]}" data-task="${t.id}" data-week="${w}" data-day="${d}"></button></div>`).join("")}</div><div class="week-count">${count(a)}/${t.target}</div></div>`}).join("");
- let total=Array.from({length:13},(_,w)=>count(taskWeek(t.id,w))).reduce((a,b)=>a+b,0);
- return `<section class="task"><div class="task-top" style="background:${t.color}"><div><div class="task-name">${t.name}</div><div class="target">${t.detail}</div></div><span class="progress">${total} روز ثبت‌شده</span></div><div class="task-top" style="background:#fff"><span class="target">هدف: ${t.target} ${t.unit}</span><span class="target">هر ستون کوچک = یک روز</span></div><div class="grid-scroll"><div class="week-grid">${weeks}</div></div></section>`;
-}
-function foodWeek(id,w){return state.foodChecks[id]?.[w]||Array(7).fill(false)}
-function renderFoods(){
- document.getElementById("foodTracker").innerHTML=foods.map((f,i)=>{
- let id="food"+i;let weeks=Array.from({length:13},(_,w)=>{let a=foodWeek(id,w);return `<div class="food-week"><span>ه${w+1}</span><button class="day ${a[0]?'checked':''}" data-food="${id}" data-week="${w}" data-day="0" aria-label="${f} هفته ${w+1} شنبه"></button><div style="font-size:9px;color:#687386">${count(a)}/۷</div></div>`}).join("");
- // The food-specific daily checkboxes are rendered in a compact seven-day strip per week.
- weeks=Array.from({length:13},(_,w)=>{let a=foodWeek(id,w);return `<div class="food-week"><span>ه${w+1}</span><div class="days">${a.map((v,d)=>`<div class="dayline"><span>${["ش","ی","د","س","چ","پ","ج"][d]}</span><button class="day ${v?'checked':''}" data-food="${id}" data-week="${w}" data-day="${d}" title="${days[d]}" aria-label="${f}، هفته ${w+1}، ${days[d]}"></button></div>`).join("")}</div><div style="font-size:9px;color:#687386">${count(a)}/۷</div></div>`}).join("");
- return `<div class="food-row"><div class="food-title"><span>${f}</span><span class="muted">روزهای بدون مصرف</span></div><div class="grid-scroll"><div class="food-weeks" style="min-width:850px">${weeks}</div></div></div>`;
- }).join("");
-}
-function render(){
- document.getElementById("app").innerHTML=tasks.map(t=>`<div class="section"><div class="section-head" style="background:${t.color}"><h2>${t.name}</h2><small>هدف ${t.target} ${t.unit}</small></div><div class="section-body">${taskCard(t)}</div></div>`).join("");
- renderFoods();
- document.getElementById("notes").value=state.notes||"";
-}
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.task!==undefined)toggleTask(b.dataset.task,+b.dataset.week,+b.dataset.day);
- if(b.dataset.food!==undefined){let {food,w,d}= {food:b.dataset.food,w:+b.dataset.week,d:+b.dataset.day};if(!state.foodChecks[food])state.foodChecks[food]=[];let a=foodWeek(food,w).slice();a[d]=!a[d];state.foodChecks[food][w]=a;save();renderFoods()}
-});
-document.getElementById("notes").addEventListener("input",e=>{state.notes=e.target.value;save()});
-function downloadBackup(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="90day-tracker-backup.json";a.click();URL.revokeObjectURL(a.href)}
-document.getElementById("exportBtn").onclick=downloadBackup;document.getElementById("backupBtn").onclick=downloadBackup;
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{state={...state,...JSON.parse(await f.text())};save();render();alert("اطلاعات بازیابی شد.")}catch(err){alert("فایل پشتیبان معتبر نیست.")}e.target.value=""};
-document.getElementById("resetBtn").onclick=()=>{if(confirm("فقط تیک‌های فعالیت‌ها و خوراکی‌ها پاک شوند؟ یادداشت‌ها باقی می‌مانند.")){state.checks={};state.foodChecks={};save();render()}};
-load();render();
-let deferredPrompt;const installBtn=document.getElementById("installBtn");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
-installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true};
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-</body></html>
+  <div class="ambient"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+  <div class="noise"></div>
+  <div id="app" v-cloak>
+    <div class="app">
+      <!-- Install banner -->
+      <div class="install-banner glass" v-if="showInstallBanner">
+        <div class="txt">
+          <div class="ic">📲</div>
+          <div>
+            <h3>Install Quarter on your device</h3>
+            <p>Get the full app experience — works offline, opens instantly, and keeps your data on this device.</p>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" @click="triggerInstall">{{ installPromptEvent ? 'Install app' : 'How to install' }}</button>
+          <button class="btn ghost sm" @click="dismissInstall">Not now</button>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">◔</div>
+          <div>
+            <h1>Quarter</h1>
+            <p>Your 3-month personal task manager — focused, calm, consistent.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn" @click="openTaskModal()" title="Add a new task"><span aria-hidden="true">＋</span> Add task</button>
+          <button class="btn" @click="openImport" title="Import tasks from a JSON file">Import</button>
+          <button class="btn" @click="exportData" title="Export all data as JSON">Export</button>
+          <button class="btn ghost" @click="confirmClearAll" title="Clear all local data">Clear</button>
+          <input ref="importInput" type="file" accept="application/json,.json" style="display:none" @change="handleImport">
+        </div>
+      </header>
+      <!-- Stats -->
+      <section class="stats">
+        <div class="stat glass">
+          <div class="glow" style="background:#5aa9ff"></div>
+          <div class="label">Quarter progress</div>
+          <div class="value">{{ overallPercent }}%</div>
+          <div class="sub">{{ totalDone }} of {{ totalTarget }} check-ins done</div>
+        </div>
+        <div class="stat glass">
+          <div class="glow" style="background:#34d399"></div>
+          <div class="label">This week</div>
+          <div class="value">{{ currentWeekDone }} / {{ currentWeekTarget }}</div>
+          <div class="sub">Week {{ currentWeekIndex + 1 }} of 13</div>
+        </div>
+        <div class="stat glass">
+          <div class="glow" style="background:#a78bfa"></div>
+          <div class="label">Active tasks</div>
+          <div class="value">{{ tasks.length }}</div>
+          <div class="sub">{{ tasks.length ? 'Tracking your habits' : 'No tasks yet' }}</div>
+        </div>
+        <div class="stat glass">
+          <div class="glow" style="background:#fbbf24"></div>
+          <div class="label">Days left</div>
+          <div class="value">{{ daysLeft }}</div>
+          <div class="sub">in this 3-month quarter</div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <!-- Tasks panel -->
+        <section class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Your 3-month plan</h2>
+              <p class="panel-sub">Track daily actions across 13 weeks. Small check-ins, real progress. (3-month / 91-day window)</p>
+            </div>
+            <div class="seg">
+              <button :class="{active:view==='weeks'}" @click="view='weeks'">Weeks</button>
+              <button :class="{active:view==='compact'}" @click="view='compact'">Compact</button>
+            </div>
+          </div>
+
+          <div class="quarter-meta">
+            <span class="pill accent"><b>Quarter</b> {{ quarterLabel }}</span>
+            <label class="pill" style="cursor:pointer;gap:8px">
+              <b>Start</b>
+              <input type="date" v-model="quarterStart" @change="save" style="background:transparent;border:0;color:var(--text);font:inherit;font-size:12px;outline:none;min-width:118px;color-scheme:dark">
+            </label>
+            <span class="pill"><b>End</b> {{ formatDate(quarterEnd) }}</span>
+            <span class="pill" style="margin-left:auto"><b>{{ daysElapsed }}</b> / 91 days passed</span>
+          </div>
+
+          <div class="progress-track" aria-label="Quarter progress">
+            <div class="progress-fill" :style="{width: overallPercent + '%'}"></div>
+          </div>
+          <div class="row mt-8" style="justify-content:space-between;font-size:12px;color:var(--muted)">
+            <span>Overall completion</span>
+            <span>{{ overallPercent }}%</span>
+          </div>
+
+          <!-- Task list -->
+          <div class="task-list mt-16" v-if="tasks.length">
+            <article class="task-card glass-soft" v-for="task in tasks" :key="task.id">
+              <div class="task-top">
+                <div class="task-name-wrap">
+                  <div class="task-icon" :style="iconStyle(task)">{{ taskIcon(task) }}</div>
+                  <div style="min-width:0">
+                    <h3 class="task-title">{{ task.title }}</h3>
+                    <p class="task-desc" v-if="task.description">{{ task.description }}</p>
+                  </div>
+                </div>
+                <div class="task-actions">
+                  <button class="btn icon sm ghost" @click="openTaskModal(task)" title="Edit task" aria-label="Edit task">✎</button>
+                  <button class="btn icon sm ghost" @click="confirmDelete(task)" title="Delete task" aria-label="Delete task" style="color:#fda4af">✕</button>
+                </div>
+              </div>
+
+              <div class="task-meta">
+                <span class="mini">Target: <strong>{{ task.targetPerWeek }}</strong> / week</span>
+                <span class="mini">Done: <strong>{{ taskDone(task) }}</strong> / {{ taskTotalTarget(task) }}</span>
+                <span class="mini">This week: <strong>{{ weekCount(task, currentWeekIndex) }}</strong> / {{ task.targetPerWeek }}</span>
+              </div>
+
+              <div class="progress-track" style="height:7px;margin-bottom:14px">
+                <div class="progress-fill" :style="{width: taskPercent(task) + '%', background: taskGradient(task)}"></div>
+              </div>
+
+              <div class="weeks" v-if="view==='weeks'">
+                <div class="week-cell" v-for="w in 13" :key="w">
+                  <div class="week-label">W{{ w }}</div>
+                  <div class="week-dots" :class="{many: task.targetPerWeek > 4}">
+                    <button
+                      v-for="d in task.targetPerWeek"
+                      :key="d"
+                      class="dot"
+                      :class="{done: isDone(task.id, w-1, d-1)}"
+                      :style="dotStyle(task, isDone(task.id, w-1, d-1))"
+                      @click="toggle(task.id, w-1, d-1)"
+                      :title="'Week ' + w + ', check-in ' + d"
+                      :aria-label="'Week ' + w + ', check-in ' + d"
+                      :aria-pressed="isDone(task.id, w-1, d-1)"
+                    ></button>
+                  </div>
+                  <div class="week-count" :class="{hit: weekCount(task, w-1) >= task.targetPerWeek}">
+                    {{ weekCount(task, w-1) }}/{{ task.targetPerWeek }}
+                  </div>
+                </div>
+              </div>
+
+              <div v-else class="row" style="gap:8px">
+                <div v-for="w in 13" :key="w" style="flex:1;min-width:28px;text-align:center">
+                  <div style="height:46px;background:rgba(255,255,255,.07);border-radius:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)" :title="'Week '+w+': '+weekCount(task,w-1)+'/'+task.targetPerWeek">
+                    <div :style="{position:'absolute',bottom:0,left:0,right:0,height: Math.min(100,(weekCount(task,w-1)/task.targetPerWeek)*100)+'%', background: task.color || '#7dd3ff', opacity:.85, transition:'height .35s ease'}"></div>
+                  </div>
+                  <div style="font-size:9px;color:var(--muted2);margin-top:4px">{{ w }}</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty state -->
+          <div class="empty glass-soft mt-16" v-else>
+            <div class="big">✨</div>
+            <h3>No tasks yet</h3>
+            <p>This is your clean 3-month slate. Add the habits you want to build, or import a ready-made plan.</p>
+            <div class="empty-actions">
+              <button class="btn primary" @click="openTaskModal()">Create your first task</button>
+              <button class="btn" @click="openImport">Import from JSON</button>
+            </div>
+          </div>
+        </section>
+        <!-- Savings goal panel -->
+        <section class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Savings goal</h2>
+              <p class="panel-sub">Set a target, log what you save, and watch the chart grow.</p>
+            </div>
+            <button class="btn sm ghost" v-if="goal.enabled" @click="resetGoalConfirm" style="color:#fda4af">Reset</button>
+          </div>
+
+          <div v-if="!goal.enabled" class="empty glass-soft" style="padding:28px 18px">
+            <div class="big">🎯</div>
+            <h3>Set a money goal</h3>
+            <p>Example: save 1,000,000,000 by a date you choose. Track every deposit.</p>
+            <button class="btn primary" @click="enableGoal">Create savings goal</button>
+          </div>
+
+          <div v-else>
+            <div class="goal-hero glass-soft">
+              <div>
+                <div class="label" style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Saved so far</div>
+                <div class="goal-amount">{{ formatMoney(goal.saved) }} <span>{{ goal.currency }}</span></div>
+                <div class="goal-target">Target: {{ formatMoney(goal.target) }} {{ goal.currency }} · by {{ formatDate(goal.deadline) }}</div>
+                <div class="goal-target" style="margin-top:8px">
+                  <span v-if="goalRemaining > 0">Remaining: <b style="color:var(--text)">{{ formatMoney(goalRemaining) }}</b> · {{ goalDaysLeft }} days left</span>
+                  <span v-else style="color:#86efac;font-weight:700">Goal reached — amazing!</span>
+                </div>
+              </div>
+              <div class="ring-wrap" aria-label="Savings progress">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
+                  <circle cx="55" cy="55" r="48" fill="none" stroke="url(#gGrad)" stroke-width="10" stroke-linecap="round"
+                    :stroke-dasharray="ringCirc" :stroke-dashoffset="ringOffset" style="transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)"/>
+                  <defs><linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6ee7a8"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>
+                </svg>
+                <div class="ring-center">{{ goalPercent }}%</div>
+              </div>
+            </div>
+
+            <div class="goal-form">
+              <div class="field">
+                <label for="g-target">Target amount</label>
+                <input id="g-target" class="input" type="number" min="0" step="any" v-model.number="goal.target" @change="save">
+              </div>
+              <div class="field">
+                <label for="g-deadline">Target date</label>
+                <input id="g-deadline" class="input" type="date" v-model="goal.deadline" @change="save">
+              </div>
+              <div class="field">
+                <label for="g-currency">Currency label</label>
+                <input id="g-currency" class="input" type="text" v-model="goal.currency" placeholder="e.g. IRR, USD" @change="save">
+              </div>
+              <div class="field">
+                <label for="g-name">Goal name (optional)</label>
+                <input id="g-name" class="input" type="text" v-model="goal.name" placeholder="e.g. My first billion" @change="save">
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label for="g-add">Add savings amount</label>
+              <div class="row">
+                <input id="g-add" class="input" type="number" min="0" step="any" v-model.number="contributionAmount" placeholder="Amount you saved" style="flex:1" @keyup.enter="addContribution">
+                <button class="btn primary" @click="addContribution">Add</button>
+              </div>
+              <p class="hint">Log each deposit you make. The total and chart update automatically.</p>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-wrap">
+              <div class="chart-head">
+                <div>
+                  <div class="chart-title">Savings progress</div>
+                  <div class="chart-sub">Cumulative saved over time</div>
+                </div>
+                <div class="chart-sub">{{ goal.contributions.length }} entries</div>
+              </div>
+              <svg v-if="chartPoints.length > 1" class="chart-svg" :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" aria-label="Savings chart">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#6ee7ff"/><stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- grid -->
+                <line v-for="g in 4" :key="g" x1="0" :y1="padT + (chartH/4)*g" :x2="W" :y2="padT + (chartH/4)*g" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 4"/>
+                <!-- target line -->
+                <line v-if="goal.target > 0" x1="0" :y1="yFor(goal.target)" :x2="W" :y2="yFor(goal.target)" stroke="rgba(251,191,36,.5)" stroke-dasharray="6 5"/>
+                <text v-if="goal.target > 0" :x="W-4" :y="Math.max(12, yFor(goal.target)-6)" text-anchor="end" font-size="10" fill="rgba(251,191,36,.8)">Target</text>
+                <!-- area -->
+                <path :d="areaPath" fill="url(#areaGrad)"></path>
+                <!-- line -->
+                <polyline :points="polyPoints" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- points -->
+                <g v-for="(p,i) in chartPoints" :key="i">
+                  <circle :cx="xFor(i)" :cy="yFor(p.value)" r="3.5" fill="#0f1a2e" stroke="#7ee7c6" stroke-width="2"/>
+                </g>
+              </svg>
+              <div v-else class="chart-empty">
+                Add at least two savings entries to see your progress chart.
+              </div>
+            </div>
+
+            <!-- Contribution history -->
+            <div class="contrib-list" v-if="goal.contributions.length">
+              <div class="contrib" v-for="(c, idx) in recentContributions" :key="c.id">
+                <div>
+                  <div class="amt">+{{ formatMoney(c.amount) }} {{ goal.currency }}</div>
+                  <div class="date">{{ formatDate(c.date) }}</div>
+                </div>
+                <button class="del" @click="removeContribution(c.id)" title="Remove entry" aria-label="Remove entry">✕</button>
+              </div>
+            </div>
+            <p class="hint" v-if="goal.contributions.length > 6" style="text-align:center">Showing latest 6 of {{ goal.contributions.length }} entries.</p>
+          </div>
+        </section>
+      </div>
+      <!-- Footer / credit -->
+      <footer class="footer glass-soft">
+        <div class="credit">
+          <div>Built by <strong>Mohammad Naeem Karimzadeh</strong></div>
+          <div>Email: <a href="mailto:naeemkarimzadeh@gmail.com">naeemkarimzadeh@gmail.com</a></div>
+        </div>
+        <div class="meta">
+          <div>Quarter — 3‑Month Task Manager</div>
+          <div style="margin-top:4px">Your data stays on this device.</div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Task modal -->
+    <div class="modal-backdrop" v-if="taskModal.open" @click.self="closeTaskModal">
+      <div class="modal glass" role="dialog" aria-modal="true" aria-label="Task form">
+        <div class="modal-head">
+          <div>
+            <h2>{{ taskModal.editing ? 'Edit task' : 'New task' }}</h2>
+            <p>Define a habit to track over the next 3 months (13 weeks).</p>
+          </div>
+          <button class="btn icon ghost" @click="closeTaskModal" aria-label="Close">✕</button>
+        </div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="t-title">Task name *</label>
+            <input id="t-title" class="input" type="text" v-model.trim="taskModal.form.title" placeholder="e.g. Programming study" maxlength="80">
+          </div>
+          <div class="field full">
+            <label for="t-desc">Description (optional)</label>
+            <input id="t-desc" class="input" type="text" v-model.trim="taskModal.form.description" placeholder="A short note about this task" maxlength="140">
+          </div>
+          <div class="field">
+            <label for="t-target">Target per week *</label>
+            <select id="t-target" class="input" v-model.number="taskModal.form.targetPerWeek">
+              <option v-for="n in 7" :key="n" :value="n">{{ n }} day{{ n>1?'s':'' }} / week</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="t-color">Color</label>
+            <div class="row" style="gap:8px">
+              <input id="t-color" class="input" type="color" v-model="taskModal.form.color" style="width:64px;padding:4px 6px;height:44px;flex:0 0 auto">
+              <div class="row" style="gap:6px;flex-wrap:wrap">
+                <button v-for="c in palette" :key="c" class="dot" :style="{background:c,borderColor:'rgba(255,255,255,.4)',width:'22px',height:'22px',borderRadius:'7px',boxShadow: taskModal.form.color===c ? '0 0 0 2px white' : 'none'}" @click="taskModal.form.color=c" :title="c" :aria-label="'Pick color '+c"></button>
+              </div>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="t-icon">Icon</label>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button v-for="ic in icons" :key="ic.id" class="btn sm" :class="{primary: taskModal.form.icon===ic.id}" @click="taskModal.form.icon=ic.id" type="button" style="min-width:44px">
+                <span aria-hidden="true">{{ ic.glyph }}</span> <span style="font-size:11px">{{ ic.label }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">You can edit or delete tasks anytime. Check-ins are saved automatically on this device.</p>
+        <div class="modal-actions">
+          <button class="btn ghost" @click="closeTaskModal">Cancel</button>
+          <button class="btn primary" @click="saveTask">{{ taskModal.editing ? 'Save changes' : 'Add task' }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Install help modal -->
+    <div class="modal-backdrop" v-if="installHelpOpen" @click.self="installHelpOpen=false">
+      <div class="modal glass" role="dialog" aria-modal="true" aria-label="Install instructions">
+        <div class="modal-head">
+          <div>
+            <h2>Install the app</h2>
+            <p>Add Quarter to your home screen for an app-like experience.</p>
+          </div>
+          <button class="btn icon ghost" @click="installHelpOpen=false" aria-label="Close">✕</button>
+        </div>
+        <div class="glass-soft" style="padding:14px 16px;margin-bottom:10px">
+          <h3 style="margin:0 0 6px;font-size:14px">iPhone / iPad (Safari)</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Tap the <b style="color:var(--text)">Share</b> button, then choose <b style="color:var(--text)">Add to Home Screen</b>.</p>
+        </div>
+        <div class="glass-soft" style="padding:14px 16px;margin-bottom:10px">
+          <h3 style="margin:0 0 6px;font-size:14px">Android (Chrome)</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Tap the menu <b style="color:var(--text)">⋮</b>, then choose <b style="color:var(--text)">Install app</b> or <b style="color:var(--text)">Add to Home screen</b>.</p>
+        </div>
+        <div class="glass-soft" style="padding:14px 16px">
+          <h3 style="margin:0 0 6px;font-size:14px">Desktop (Chrome / Edge)</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">Click the install icon in the address bar, or use the browser menu → <b style="color:var(--text)">Install Quarter</b>.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn primary" @click="installHelpOpen=false">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm modal -->
+    <div class="modal-backdrop" v-if="confirmModal.open" @click.self="confirmModal.open=false">
+      <div class="modal glass" role="dialog" aria-modal="true" aria-label="Confirm">
+        <div class="modal-head">
+          <div>
+            <h2>{{ confirmModal.title }}</h2>
+            <p>{{ confirmModal.message }}</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" @click="confirmModal.open=false">Cancel</button>
+          <button class="btn danger" @click="confirmModal.onOk(); confirmModal.open=false">{{ confirmModal.okText || 'Delete' }}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toasts" aria-live="polite">
+      <div class="toast" v-for="t in toasts" :key="t.id">{{ t.msg }}</div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+  (function(){
+    const { createApp } = Vue;
+    const STORAGE_KEY = 'quarter-app-v1';
+    const INSTALL_DISMISS_KEY = 'quarter-install-dismissed';
+    const DAY_MS = 86400000;
+
+    function uid(){ return 't_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+    function todayISO(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+    function startOfDay(d){ const x=new Date(d); x.setHours(0,0,0,0); return x; }
+    function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+    function parseISO(s){ if(!s) return startOfDay(new Date()); const [y,m,d]=s.split('-').map(Number); return new Date(y,(m||1)-1,d||1); }
+
+    function defaultState(){
+      const start = startOfDay(new Date());
+      return {
+        version: 1,
+        quarterStart: toISODate(start),
+        tasks: [], // {id,title,description,targetPerWeek,color,icon,checks:{weekIndex:[bool,bool,...]}}
+        goal: {
+          enabled: false,
+          name: '',
+          target: 1000000000,
+          saved: 0,
+          currency: 'IRR',
+          deadline: toISODate(addDays(start, 365)),
+          contributions: [] // {id,amount,date}
+        },
+        ui: { view: 'weeks' }
+      };
+    }
+
+    function toISODate(d){ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); }
+    function niceDate(iso){
+      if(!iso) return '—';
+      const d = parseISO(iso);
+      return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    }
+    function formatMoney(n){
+      const num = Number(n) || 0;
+      if (Math.abs(num) >= 1e12) return (num/1e12).toFixed(2).replace(/\.00$/,'') + 'T';
+      return num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return migrate(parsed);
+      }catch(e){
+        console.warn('Failed to load state, using default', e);
+        return defaultState();
+      }
+    }
+    function migrate(s){
+      const d = defaultState();
+      if(!s || typeof s !== 'object') return d;
+      const out = { ...d, ...s };
+      out.version = 1;
+      // quarterStart
+      if(typeof out.quarterStart !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(out.quarterStart)) out.quarterStart = d.quarterStart;
+      // tasks
+      if(!Array.isArray(out.tasks)) out.tasks = [];
+      out.tasks = out.tasks.filter(t => t && typeof t === 'object').map(t => normalizeTask(t)).slice(0, 60);
+      // goal
+      out.goal = { ...d.goal, ...(s.goal && typeof s.goal === 'object' ? s.goal : {}) };
+      out.goal.enabled = !!out.goal.enabled;
+      out.goal.name = typeof out.goal.name === 'string' ? out.goal.name : '';
+      out.goal.target = Number.isFinite(Number(out.goal.target)) && Number(out.goal.target) >= 0 ? Number(out.goal.target) : d.goal.target;
+      out.goal.saved = Number.isFinite(Number(out.goal.saved)) && Number(out.goal.saved) >= 0 ? Number(out.goal.saved) : 0;
+      out.goal.currency = typeof out.goal.currency === 'string' && out.goal.currency.trim() ? out.goal.currency.trim().slice(0,16) : 'IRR';
+      out.goal.deadline = (typeof out.goal.deadline === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(out.goal.deadline)) ? out.goal.deadline : d.goal.deadline;
+      if(!Array.isArray(out.goal.contributions)) out.goal.contributions = [];
+      out.goal.contributions = out.goal.contributions.filter(c => c && Number.isFinite(Number(c.amount)) && Number(c.amount) > 0).map(c => ({
+        id: typeof c.id === 'string' ? c.id : uid(),
+        amount: Number(c.amount),
+        date: (typeof c.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) ? c.date : toISODate(new Date())
+      }));
+      // recompute saved from contributions for consistency when contributions exist
+      if(out.goal.contributions.length > 0){
+        out.goal.saved = out.goal.contributions.reduce((a,c)=>a + Number(c.amount||0), 0);
+      }
+      out.ui = { ...d.ui, ...(s.ui && typeof s.ui === 'object' ? s.ui : {}) };
+      if(!['weeks','compact'].includes(out.ui.view)) out.ui.view = 'weeks';
+      return out;
+    }
+
+    function normalizeTask(t){
+      const icons = ['code','language','fitness','cardio','rocket','book','leaf','heart','star','sun','moon','check'];
+      const palette = ['#5b8def','#a78bfa','#34c759','#ff9f0a','#2dd4bf','#64d2ff','#30d158','#ff6482','#f59e0b','#22c55e','#06b6d4','#8b5cf6'];
+      const title = typeof t.title === 'string' && t.title.trim() ? t.title.trim().slice(0,80) : 'Untitled task';
+      const description = typeof t.description === 'string' ? t.description.trim().slice(0,140) : '';
+      const targetPerWeek = clamp(parseInt(t.targetPerWeek,10) || 1, 1, 7);
+      const color = typeof t.color === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(t.color) ? t.color : palette[Math.floor(Math.random()*palette.length)];
+      const icon = icons.includes(t.icon) ? t.icon : 'star';
+      const id = typeof t.id === 'string' && t.id ? t.id : uid();
+      const checks = {};
+      if(t.checks && typeof t.checks === 'object'){
+        for(let w=0; w<13; w++){
+          const key = String(w);
+          const src = Array.isArray(t.checks[key]) ? t.checks[key] : Array.isArray(t.checks[w]) ? t.checks[w] : [];
+          checks[key] = Array.from({length: targetPerWeek}, (_,i)=> !!src[i]);
+        }
+      } else {
+        for(let w=0; w<13; w++) checks[String(w)] = Array.from({length: targetPerWeek}, ()=>false);
+      }
+      // also preserve old "v1" import format (array of 13 arrays of 7 booleans) by mapping to target count
+      // if a key looks like it was an old full-week array of 7 and targetPerWeek differs, normalize above already handled.
+      return { id, title, description, targetPerWeek, color, icon, checks };
+    }
+
+    const ICONS = [
+      {id:'code', glyph:'💻', label:'Code'},
+      {id:'language', glyph:'🗣️', label:'Language'},
+      {id:'fitness', glyph:'💪', label:'Gym'},
+      {id:'cardio', glyph:'🏃', label:'Cardio'},
+      {id:'rocket', glyph:'🚀', label:'Build'},
+      {id:'book', glyph:'📚', label:'Read'},
+      {id:'leaf', glyph:'🥗', label:'Health'},
+      {id:'heart', glyph:'❤️', label:'Health+'},
+      {id:'star', glyph:'⭐', label:'Goal'},
+      {id:'sun', glyph:'☀️', label:'Morning'},
+      {id:'moon', glyph:'🌙', label:'Night'},
+      {id:'check', glyph:'✅', label:'Habit'}
+    ];
+    const PALETTE = ['#5b8def','#a78bfa','#34c759','#ff9f0a','#2dd4bf','#64d2ff','#30d158','#ff6482','#f59e0b','#22c55e','#06b6d4','#8b5cf6'];
+
+    createApp({
+      data(){
+        const state = loadState();
+        return {
+          ...state,
+          view: state.ui?.view || 'weeks',
+          taskModal: { open:false, editing:false, editId:null, form:{ title:'', description:'', targetPerWeek:3, color:'#5b8def', icon:'star' } },
+          confirmModal: { open:false, title:'', message:'', okText:'Delete', onOk:()=>{} },
+          installHelpOpen: false,
+          installPromptEvent: null,
+          showInstallBanner: false,
+          toasts: [],
+          contributionAmount: null,
+          icons: ICONS,
+          palette: PALETTE,
+          W: 600, H: 180, padL: 10, padR: 10, padT: 18, padB: 20
+        };
+      },
+      computed:{
+        quarterStartDate(){ return parseISO(this.quarterStart); },
+        quarterEndDate(){ return addDays(this.quarterStartDate, 90); }, // 13 weeks = 91 days inclusive range, end is +90
+        quarterLabel(){
+          const s = this.quarterStartDate;
+          const e = this.quarterEndDate;
+          const sameYear = s.getFullYear() === e.getFullYear();
+          const sStr = s.toLocaleDateString('en-US', { month:'short', day:'numeric', year: sameYear ? undefined : 'numeric' });
+          const eStr = e.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+          return sStr + ' – ' + eStr;
+        },
+        daysElapsed(){
+          const now = startOfDay(new Date());
+          const diff = Math.floor((now - this.quarterStartDate) / DAY_MS);
+          return clamp(diff + 1, 0, 91);
+        },
+        daysLeft(){
+          const now = startOfDay(new Date());
+          const diff = Math.floor((this.quarterEndDate - now) / DAY_MS);
+          return clamp(diff + 1, 0, 91);
+        },
+        currentWeekIndex(){
+          const now = startOfDay(new Date());
+          const diff = Math.floor((now - this.quarterStartDate) / DAY_MS);
+          return clamp(Math.floor(diff / 7), 0, 12);
+        },
+        totalTarget(){ return this.tasks.reduce((s,t)=> s + (t.targetPerWeek * 13), 0); },
+        totalDone(){ return this.tasks.reduce((s,t)=> s + this.taskDone(t), 0); },
+        overallPercent(){ return this.totalTarget ? Math.round((this.totalDone / this.totalTarget) * 100) : 0; },
+        currentWeekTarget(){ return this.tasks.reduce((s,t)=> s + t.targetPerWeek, 0); },
+        currentWeekDone(){ return this.tasks.reduce((s,t)=> s + this.weekCount(t, this.currentWeekIndex), 0); },
+        // goal
+        goalRemaining(){ return Math.max(0, (Number(this.goal.target)||0) - (Number(this.goal.saved)||0)); },
+        goalPercent(){
+          const t = Number(this.goal.target) || 0;
+          if(t <= 0) return 0;
+          return Math.min(100, Math.round(((Number(this.goal.saved)||0) / t) * 1000) / 10);
+        },
+        goalDaysLeft(){
+          const end = parseISO(this.goal.deadline);
+          const now = startOfDay(new Date());
+          return Math.max(0, Math.ceil((end - now) / DAY_MS));
+        },
+        ringCirc(){ return 2 * Math.PI * 48; },
+        ringOffset(){
+          const t = Number(this.goal.target) || 0;
+          const p = t > 0 ? clamp((Number(this.goal.saved)||0) / t, 0, 1) : 0;
+          return this.ringCirc * (1 - p);
+        },
+        recentContributions(){
+          return [...this.goal.contributions].sort((a,b)=> (b.date||'').localeCompare(a.date||'') || 0).slice(0,6);
+        },
+        chartH(){ return this.H - this.padT - this.padB; },
+        chartPoints(){
+          const contribs = [...this.goal.contributions].sort((a,b)=> (a.date||'').localeCompare(b.date||''));
+          if(contribs.length === 0) return [];
+          let sum = 0;
+          const pts = [];
+          // start point at 0 on first date
+          pts.push({ date: contribs[0].date, value: 0 });
+          for(const c of contribs){
+            sum += Number(c.amount) || 0;
+            // if same date as last, update last
+            if(pts.length && pts[pts.length-1].date === c.date){
+              pts[pts.length-1].value = sum;
+            } else {
+              pts.push({ date: c.date, value: sum });
+            }
+          }
+          return pts;
+        },
+        chartMax(){
+          const vals = this.chartPoints.map(p=>p.value);
+          const t = Number(this.goal.target) || 0;
+          return Math.max(1, t, ...vals) * 1.1;
+        },
+        polyPoints(){
+          return this.chartPoints.map((p,i)=> `${this.xFor(i)},${this.yFor(p.value)}`).join(' ');
+        },
+        areaPath(){
+          const pts = this.chartPoints;
+          if(pts.length < 2) return '';
+          const baseY = this.padT + this.chartH;
+          let d = `M ${this.xFor(0)} ${baseY} L ${this.xFor(0)} ${this.yFor(pts[0].value)}`;
+          for(let i=1;i<pts.length;i++) d += ` L ${this.xFor(i)} ${this.yFor(pts[i].value)}`;
+          d += ` L ${this.xFor(pts.length-1)} ${baseY} Z`;
+          return d;
+        }
+      },
+      methods:{
+        save(){
+          const state = {
+            version: 1,
+            quarterStart: this.quarterStart,
+            tasks: this.tasks,
+            goal: this.goal,
+            ui: { view: this.view }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        },
+        toast(msg){
+          const id = uid();
+          this.toasts.push({id,msg});
+          setTimeout(()=>{ this.toasts = this.toasts.filter(t=>t.id!==id); }, 2800);
+        },
+        formatDate(iso){ return niceDate(iso); },
+        formatMoney(n){ return formatMoney(n); },
+        // tasks
+        taskIcon(task){
+          const f = ICONS.find(i=>i.id===task.icon);
+          return f ? f.glyph : '⭐';
+        },
+        iconStyle(task){
+          const c = task.color || '#7dd3ff';
+          return { background: `linear-gradient(180deg, ${c}55, ${c}22)`, borderColor: c + '88' };
+        },
+        taskGradient(task){
+          const c = task.color || '#7dd3ff';
+          return `linear-gradient(90deg, ${c}cc, ${c})`;
+        },
+        dotStyle(task, done){
+          if(!done) return {};
+          const c = task.color || '#7dd3ff';
+          return { background: `linear-gradient(180deg, ${c}, ${c}bb)`, borderColor: c, boxShadow: `0 0 10px ${c}88, inset 0 1px 0 rgba(255,255,255,.7)` };
+        },
+        isDone(taskId, weekIndex, dotIndex){
+          const t = this.tasks.find(x=>x.id===taskId);
+          if(!t) return false;
+          const arr = t.checks?.[String(weekIndex)];
+          return !!(arr && arr[dotIndex]);
+        },
+        toggle(taskId, weekIndex, dotIndex){
+          const t = this.tasks.find(x=>x.id===taskId);
+          if(!t) return;
+          const key = String(weekIndex);
+          if(!t.checks[key]) t.checks[key] = Array.from({length:t.targetPerWeek}, ()=>false);
+          // ensure length
+          while(t.checks[key].length < t.targetPerWeek) t.checks[key].push(false);
+          if(t.checks[key].length > t.targetPerWeek) t.checks[key] = t.checks[key].slice(0, t.targetPerWeek);
+          t.checks[key][dotIndex] = !t.checks[key][dotIndex];
+          this.save();
+        },
+        weekCount(task, weekIndex){
+          const arr = task.checks?.[String(weekIndex)] || [];
+          let n = 0; for(let i=0;i<task.targetPerWeek;i++) if(arr[i]) n++;
+          return n;
+        },
+        taskDone(task){
+          let n=0; for(let w=0;w<13;w++) n += this.weekCount(task,w); return n;
+        },
+        taskTotalTarget(task){ return task.targetPerWeek * 13; },
+        taskPercent(task){
+          const tot = this.taskTotalTarget(task);
+          return tot ? Math.round((this.taskDone(task)/tot)*100) : 0;
+        },
+        openTaskModal(task=null){
+          if(task){
+            this.taskModal.editing = true;
+            this.taskModal.editId = task.id;
+            this.taskModal.form = { title: task.title, description: task.description||'', targetPerWeek: task.targetPerWeek, color: task.color||'#5b8def', icon: task.icon||'star' };
+          } else {
+            this.taskModal.editing = false;
+            this.taskModal.editId = null;
+            this.taskModal.form = { title:'', description:'', targetPerWeek:3, color: PALETTE[Math.floor(Math.random()*PALETTE.length)], icon:'star' };
+          }
+          this.taskModal.open = true;
+        },
+        closeTaskModal(){ this.taskModal.open = false; },
+        saveTask(){
+          const f = this.taskModal.form;
+          const title = (f.title||'').trim();
+          if(!title){ this.toast('Please enter a task name.'); return; }
+          if(this.taskModal.editing){
+            const t = this.tasks.find(x=>x.id===this.taskModal.editId);
+            if(t){
+              const oldTarget = t.targetPerWeek;
+              t.title = title.slice(0,80);
+              t.description = (f.description||'').trim().slice(0,140);
+              t.targetPerWeek = clamp(parseInt(f.targetPerWeek,10)||1,1,7);
+              t.color = f.color || t.color;
+              t.icon = f.icon || t.icon;
+              // resize checks arrays if target changed
+              if(oldTarget !== t.targetPerWeek){
+                for(let w=0;w<13;w++){
+                  const key=String(w);
+                  const arr = Array.isArray(t.checks[key]) ? t.checks[key].slice(0,t.targetPerWeek) : [];
+                  while(arr.length < t.targetPerWeek) arr.push(false);
+                  t.checks[key] = arr;
+                }
+              }
+              this.toast('Task updated.');
+            }
+          } else {
+            const task = normalizeTask({
+              id: uid(),
+              title: title.slice(0,80),
+              description: (f.description||'').trim().slice(0,140),
+              targetPerWeek: clamp(parseInt(f.targetPerWeek,10)||1,1,7),
+              color: f.color || '#5b8def',
+              icon: f.icon || 'star',
+              checks: {}
+            });
+            this.tasks.push(task);
+            this.toast('Task added.');
+          }
+          this.save();
+          this.closeTaskModal();
+        },
+        confirmDelete(task){
+          this.confirmModal = {
+            open: true,
+            title: 'Delete task?',
+            message: `"${task.title}" and its check-ins will be removed. This cannot be undone.`,
+            okText: 'Delete task',
+            onOk: () => {
+              this.tasks = this.tasks.filter(t=>t.id!==task.id);
+              this.save();
+              this.toast('Task deleted.');
+            }
+          };
+        },
+        // Import / export
+        exportData(){
+          const data = {
+            format: 'quarterly-task-manager-v1',
+            exportedAt: new Date().toISOString(),
+            app: 'Quarter',
+            quarterStart: this.quarterStart,
+            tasks: this.tasks,
+            goal: this.goal
+          };
+          const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'quarter-backup-' + toISODate(new Date()) + '.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+          this.toast('Export downloaded.');
+        },
+        openImport(){ this.$refs.importInput.click(); },
+        async handleImport(e){
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if(!file) return;
+          try{
+            const text = await file.text();
+            const data = JSON.parse(text);
+            this.applyImport(data);
+          }catch(err){
+            console.error(err);
+            this.toast('Could not import: invalid JSON file.');
+          }
+        },
+        applyImport(data){
+          if(!data || typeof data !== 'object') { this.toast('Invalid import file.'); return; }
+
+          // Accept either a full backup or a simple tasks array file
+          let incomingTasks = null;
+          let incomingGoal = null;
+          let incomingQuarterStart = null;
+
+          if(Array.isArray(data)) {
+            incomingTasks = data;
+          } else if(Array.isArray(data.tasks)) {
+            incomingTasks = data.tasks;
+            if(data.goal && typeof data.goal === 'object') incomingGoal = data.goal;
+            if(typeof data.quarterStart === 'string') incomingQuarterStart = data.quarterStart;
+          } else if(data.format === 'quarterly-task-manager-v1' && Array.isArray(data.tasks)) {
+            incomingTasks = data.tasks;
+            incomingGoal = data.goal;
+            incomingQuarterStart = data.quarterStart;
+          } else {
+            this.toast('Import file format not recognized.');
+            return;
+          }
+
+          // Merge tasks: add imported tasks (new IDs if collision)
+          const existingIds = new Set(this.tasks.map(t=>t.id));
+          let added = 0;
+          for(const raw of incomingTasks){
+            if(!raw || typeof raw !== 'object') continue;
+            const t = normalizeTask(raw);
+            if(existingIds.has(t.id)) t.id = uid();
+            // reset checks when importing as a fresh template? keep checks if present.
+            // If it looks like a template (no checks content), keep as zeroes (normalizeTask does that)
+            this.tasks.push(t);
+            existingIds.add(t.id);
+            added++;
+          }
+
+          if(incomingQuarterStart && /^\d{4}-\d{2}-\d{2}$/.test(incomingQuarterStart)){
+            // only set if user currently has default-ish / or ask? just keep current if tasks exist? We'll set only when no tasks existed before import.
+            // Simpler: don't override current quarterStart to avoid surprise.
+          }
+
+          // Optionally import goal only if user has no enabled goal
+          if(incomingGoal && typeof incomingGoal === 'object' && !this.goal.enabled && incomingGoal.enabled){
+            const g = migrate({goal: incomingGoal, tasks:[], quarterStart:this.quarterStart}).goal;
+            this.goal = g;
+          }
+
+          this.save();
+          this.toast(added ? `Imported ${added} task${added>1?'s':''}.` : 'No tasks found to import.');
+        },
+
+        // Goal
+        enableGoal(){
+          this.goal.enabled = true;
+          if(!this.goal.deadline) this.goal.deadline = toISODate(addDays(new Date(), 365));
+          this.save();
+          this.toast('Savings goal created.');
+        },
+        addContribution(){
+          const amount = Number(this.contributionAmount);
+          if(!Number.isFinite(amount) || amount <= 0){ this.toast('Enter a valid amount.'); return; }
+          const entry = { id: uid(), amount: amount, date: todayISO() };
+          this.goal.contributions.push(entry);
+          this.goal.saved = (Number(this.goal.saved)||0) + amount;
+          this.contributionAmount = null;
+          this.save();
+          this.toast('Savings added.');
+        },
+        removeContribution(id){
+          const c = this.goal.contributions.find(x=>x.id===id);
+          if(!c) return;
+          this.goal.contributions = this.goal.contributions.filter(x=>x.id!==id);
+          this.goal.saved = Math.max(0, this.goal.contributions.reduce((a,x)=>a+Number(x.amount||0),0));
+          this.save();
+          this.toast('Entry removed.');
+        },
+        resetGoalConfirm(){
+          this.confirmModal = {
+            open: true,
+            title: 'Reset savings goal?',
+            message: 'This will remove the goal settings and all savings entries. Your tasks will not be affected.',
+            okText: 'Reset goal',
+            onOk: () => {
+              const start = startOfDay(new Date());
+              this.goal = { enabled:false, name:'', target:1000000000, saved:0, currency:'IRR', deadline: toISODate(addDays(start,365)), contributions:[] };
+              this.save();
+              this.toast('Savings goal reset.');
+            }
+          };
+        },
+        confirmClearAll(){
+          this.confirmModal = {
+            open: true,
+            title: 'Reset all data?',
+            message: 'This will remove all tasks, check-ins, and savings data from this device. Export a backup first if you may need it.',
+            okText: 'Reset everything',
+            onOk: () => {
+              const fresh = defaultState();
+              this.quarterStart = fresh.quarterStart;
+              this.tasks = fresh.tasks;
+              this.goal = fresh.goal;
+              this.view = fresh.ui.view;
+              this.save();
+              this.toast('All data cleared.');
+            }
+          };
+        },
+
+        // Chart helpers
+        xFor(i){
+          const n = this.chartPoints.length;
+          const w = this.W - this.padL - this.padR;
+          if(n <= 1) return this.padL + w/2;
+          return this.padL + (i * w / (n - 1));
+        },
+        yFor(value){
+          const max = this.chartMax;
+          const h = this.chartH;
+          const ratio = clamp((Number(value)||0) / max, 0, 1);
+          return this.padT + h - (ratio * h);
+        },
+
+        // Install
+        dismissInstall(){
+          this.showInstallBanner = false;
+          localStorage.setItem(INSTALL_DISMISS_KEY, '1');
+        },
+        async triggerInstall(){
+          if(this.installPromptEvent){
+            this.installPromptEvent.prompt();
+            try{ await this.installPromptEvent.userChoice; }catch(e){}
+            this.installPromptEvent = null;
+            this.showInstallBanner = false;
+          } else {
+            this.installHelpOpen = true;
+          }
+        },
+        setupInstall(){
+          const dismissed = localStorage.getItem(INSTALL_DISMISS_KEY) === '1';
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+          if(isStandalone) return;
+          window.addEventListener('beforeinstallprompt', (e)=>{
+            e.preventDefault();
+            this.installPromptEvent = e;
+            if(!dismissed) this.showInstallBanner = true;
+          });
+          // Show helpful banner on iOS/Safari too (no beforeinstallprompt)
+          const ua = navigator.userAgent || '';
+          const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          if(isIOS && !dismissed){
+            this.showInstallBanner = true;
+          }
+          window.addEventListener('appinstalled', ()=>{ this.showInstallBanner = false; this.installPromptEvent = null; this.toast('App installed.'); });
+        }
+      },
+      watch:{
+        view(v){ this.ui = this.ui || {}; this.ui.view = v; this.save(); }
+      },
+      mounted(){
+        this.setupInstall();
+        // Save initial normalized state (ensures shape)
+        this.save();
+      }
+    }).mount('#app');
+
+    // Service worker
+    if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+      window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+    }
+  })();
+  </script>
+</body>
+</html>
