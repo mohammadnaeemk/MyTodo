@@ -1,4 +1,4 @@
-const CACHE = 'quarter-pwa-v6';
+const CACHE = 'quarter-pwa-v7';
 const ASSETS = [
   './',
   './index.html',
