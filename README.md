@@ -9,6 +9,8 @@ A lightweight, offline-first personal task manager (PWA) for tracking habits ove
 - Import / Export JSON backup
 - Offline-capable PWA with install prompt/support
 - Data stored locally in your browser (localStorage)
+- Bilingual UI: English / فارسی (RTL), switchable from the header
+- iOS-style liquid glass panels with specular gradient rims
 
 ## Files
 - `index.html` — the app (Vue 3 via CDN)

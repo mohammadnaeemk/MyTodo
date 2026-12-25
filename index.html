@@ -13,7 +13,7 @@
   <title>Quarter — 3‑Month Task Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg0:#070b16; --bg1:#101a30; --bg2:#1a2742;
@@ -110,17 +110,39 @@
 
     .app{max-width:1180px;margin:0 auto;padding:24px 14px 48px;width:100%}
     /* Glass primitives */
+    /* iOS-like liquid glass rim: specular gradient edge + inner lens highlight */
     .glass{
-      background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07)) padding-box,
+        linear-gradient(140deg, rgba(255,255,255,.78), rgba(255,255,255,.10) 32%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.42)) border-box;
+      border:1px solid transparent;
       backdrop-filter:saturate(140%) blur(var(--blur)); -webkit-backdrop-filter:saturate(140%) blur(var(--blur));
-      border:1px solid var(--glass-border); box-shadow:var(--shadow);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.45),
+        inset 0 -1px 0 rgba(255,255,255,.08),
+        inset 1px 0 0 rgba(255,255,255,.16),
+        inset -1px 0 0 rgba(255,255,255,.08),
+        var(--shadow);
       border-radius:var(--radius);
     }
     .glass-soft{
-      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05)) padding-box,
+        linear-gradient(140deg, rgba(255,255,255,.55), rgba(255,255,255,.06) 35%, rgba(255,255,255,.02) 65%, rgba(255,255,255,.28)) border-box;
+      border:1px solid transparent;
       backdrop-filter:blur(16px) saturate(130%); -webkit-backdrop-filter:blur(16px) saturate(130%);
-      border:1px solid var(--glass-border-soft); border-radius:var(--radius-sm);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.32),
+        inset 0 -1px 0 rgba(255,255,255,.05),
+        0 4px 18px rgba(0,0,0,.18);
+      border-radius:var(--radius-sm);
     }
+    .week-cell{
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.04);
+      border-color:rgba(255,255,255,.16);
+    }
+    .dot{box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 2px rgba(0,0,0,.25)}
+    .input{box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 3px rgba(0,0,0,.25)}
 
     /* Top bar */
     .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
@@ -155,6 +177,7 @@
     .btn.primary:hover{background:linear-gradient(180deg,rgba(145,225,255,.85),rgba(120,185,255,.65))}
     .btn.danger{background:linear-gradient(180deg,rgba(251,113,133,.28),rgba(251,113,133,.12));border-color:rgba(251,113,133,.35);color:#ffdbe1}
     .btn.ghost{background:transparent;border-color:rgba(255,255,255,.14);box-shadow:none}
+    .btn.lang-btn{padding:8px 12px;font-weight:700;min-width:42px;justify-content:center}
     .btn.sm{padding:7px 11px;font-size:12px;border-radius:10px}
     .btn.icon{padding:9px 10px;min-width:38px;justify-content:center}
     .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -186,6 +209,7 @@
     }
     .pill b{color:var(--text)}
     .pill.accent{background:rgba(125,211,255,.14);border-color:rgba(125,211,255,.28);color:#d7f2ff}
+    .ms-auto{margin-inline-start:auto}
 
     /* Progress bar */
     .progress-track{height:10px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
@@ -345,6 +369,14 @@
     ::-webkit-scrollbar-track{background:transparent}
     ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px}
     ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
+    /* RTL & Persian typography */
+    [dir="rtl"]{
+      --font:'Vazirmatn','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;
+    }
+    [dir="rtl"] .footer .meta{text-align:start}
+    [dir="rtl"] input[type="date"]{direction:ltr;text-align:start}
+    [dir="rtl"] .brand p,[dir="rtl"] .panel-sub,[dir="rtl"] .hint{line-height:1.7}
+    [dir="rtl"] .btn,[dir="rtl"] .mini,[dir="rtl"] .pill,[dir="rtl"] .week-label{letter-spacing:0}
     @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
   </style>
 </head>
@@ -358,13 +390,13 @@
         <div class="txt">
           <div class="ic">📲</div>
           <div>
-            <h3>Install Quarter on your device</h3>
-            <p>Get the full app experience — works offline, opens instantly, and keeps your data on this device.</p>
+            <h3>{{ t('installBannerTitle') }}</h3>
+            <p>{{ t('installBannerText') }}</p>
           </div>
         </div>
         <div class="row">
-          <button class="btn primary" @click="triggerInstall">{{ installPromptEvent ? 'Install app' : 'How to install' }}</button>
-          <button class="btn ghost sm" @click="dismissInstall">Not now</button>
+          <button class="btn primary" @click="triggerInstall">{{ installPromptEvent ? t('installApp') : t('howToInstall') }}</button>
+          <button class="btn ghost sm" @click="dismissInstall">{{ t('notNow') }}</button>
         </div>
       </div>
 
@@ -373,15 +405,16 @@
         <div class="brand">
           <div class="logo">◔</div>
           <div>
-            <h1>Quarter</h1>
-            <p>Your 3-month personal task manager — focused, calm, consistent.</p>
+            <h1>{{ t('appName') }}</h1>
+            <p>{{ t('appSubtitle') }}</p>
           </div>
         </div>
         <div class="top-actions">
-          <button class="btn" @click="openTaskModal()" title="Add a new task"><span aria-hidden="true">＋</span> Add task</button>
-          <button class="btn" @click="openImport" title="Import tasks from a JSON file">Import</button>
-          <button class="btn" @click="exportData" title="Export all data as JSON">Export</button>
-          <button class="btn ghost" @click="confirmClearAll" title="Clear all local data">Clear</button>
+          <button class="btn lang-btn" @click="toggleLang" :title="t('switchLanguage')" :aria-label="t('switchLanguage')">{{ lang === 'en' ? 'فا' : 'EN' }}</button>
+          <button class="btn primary" @click="openTaskModal()" :title="t('addTask')"><span aria-hidden="true">＋</span> {{ t('addTask') }}</button>
+          <button class="btn" @click="openImport" :title="t('importTitle')">{{ t('import') }}</button>
+          <button class="btn" @click="exportData" :title="t('exportTitle')">{{ t('export') }}</button>
+          <button class="btn ghost" @click="confirmClearAll" :title="t('clearTitle')">{{ t('clear') }}</button>
           <input ref="importInput" type="file" accept="application/json,.json" style="display:none" @change="handleImport">
         </div>
       </header>
@@ -389,27 +422,27 @@
       <section class="stats">
         <div class="stat glass">
           <div class="glow" style="background:#5aa9ff"></div>
-          <div class="label">Quarter progress</div>
+          <div class="label">{{ t('quarterProgress') }}</div>
           <div class="value">{{ overallPercent }}%</div>
-          <div class="sub">{{ totalDone }} of {{ totalTarget }} check-ins done</div>
+          <div class="sub">{{ t('checkinsDone', {done: totalDone, total: totalTarget}) }}</div>
         </div>
         <div class="stat glass">
           <div class="glow" style="background:#34d399"></div>
-          <div class="label">This week</div>
+          <div class="label">{{ t('thisWeek') }}</div>
           <div class="value">{{ currentWeekDone }} / {{ currentWeekTarget }}</div>
-          <div class="sub">Week {{ currentWeekIndex + 1 }} of 13</div>
+          <div class="sub">{{ t('weekOf13', {w: currentWeekIndex + 1}) }}</div>
         </div>
         <div class="stat glass">
           <div class="glow" style="background:#a78bfa"></div>
-          <div class="label">Active tasks</div>
+          <div class="label">{{ t('activeTasks') }}</div>
           <div class="value">{{ tasks.length }}</div>
-          <div class="sub">{{ tasks.length ? 'Tracking your habits' : 'No tasks yet' }}</div>
+          <div class="sub">{{ tasks.length ? t('trackingHabits') : t('noTasksYet') }}</div>
         </div>
         <div class="stat glass">
           <div class="glow" style="background:#fbbf24"></div>
-          <div class="label">Days left</div>
+          <div class="label">{{ t('daysLeft') }}</div>
           <div class="value">{{ daysLeft }}</div>
-          <div class="sub">in this 3-month quarter</div>
+          <div class="sub">{{ t('inQuarter') }}</div>
         </div>
       </section>
 
@@ -418,30 +451,30 @@
         <section class="panel glass">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Your 3-month plan</h2>
-              <p class="panel-sub">Track daily actions across 13 weeks. Small check-ins, real progress. (3-month / 91-day window)</p>
+              <h2 class="panel-title">{{ t('yourPlan') }}</h2>
+              <p class="panel-sub">{{ t('planSub') }}</p>
             </div>
             <div class="seg">
-              <button :class="{active:view==='weeks'}" @click="view='weeks'">Weeks</button>
-              <button :class="{active:view==='compact'}" @click="view='compact'">Compact</button>
+              <button :class="{active:view==='weeks'}" @click="view='weeks'">{{ t('weeks') }}</button>
+              <button :class="{active:view==='compact'}" @click="view='compact'">{{ t('compact') }}</button>
             </div>
           </div>
 
           <div class="quarter-meta">
-            <span class="pill accent"><b>Quarter</b> {{ quarterLabel }}</span>
+            <span class="pill accent"><b>{{ t('quarter') }}</b> {{ quarterLabel }}</span>
             <label class="pill" style="cursor:pointer;gap:8px">
-              <b>Start</b>
+              <b>{{ t('start') }}</b>
               <input type="date" v-model="quarterStart" @change="save" style="background:transparent;border:0;color:var(--text);font:inherit;font-size:12px;outline:none;min-width:118px;color-scheme:dark">
             </label>
-            <span class="pill"><b>End</b> {{ formatDate(quarterEnd) }}</span>
-            <span class="pill" style="margin-left:auto"><b>{{ daysElapsed }}</b> / 91 days passed</span>
+            <span class="pill"><b>{{ t('end') }}</b> {{ formatDate(quarterEnd) }}</span>
+            <span class="pill ms-auto"><b>{{ daysElapsed }}</b> {{ t('daysPassed') }}</span>
           </div>
 
-          <div class="progress-track" aria-label="Quarter progress">
+          <div class="progress-track" :aria-label="t('quarterProgress')">
             <div class="progress-fill" :style="{width: overallPercent + '%'}"></div>
           </div>
           <div class="row mt-8" style="justify-content:space-between;font-size:12px;color:var(--muted)">
-            <span>Overall completion</span>
+            <span>{{ t('overallCompletion') }}</span>
             <span>{{ overallPercent }}%</span>
           </div>
 
@@ -457,15 +490,15 @@
                   </div>
                 </div>
                 <div class="task-actions">
-                  <button class="btn icon sm ghost" @click="openTaskModal(task)" title="Edit task" aria-label="Edit task">✎</button>
-                  <button class="btn icon sm ghost" @click="confirmDelete(task)" title="Delete task" aria-label="Delete task" style="color:#fda4af">✕</button>
+                  <button class="btn icon sm ghost" @click="openTaskModal(task)" :title="t('editTask')" :aria-label="t('editTask')">✎</button>
+                  <button class="btn icon sm ghost" @click="confirmDelete(task)" :title="t('deleteTask')" :aria-label="t('deleteTask')" style="color:#fda4af">✕</button>
                 </div>
               </div>
 
               <div class="task-meta">
-                <span class="mini">Target: <strong>{{ task.targetPerWeek }}</strong> / week</span>
-                <span class="mini">Done: <strong>{{ taskDone(task) }}</strong> / {{ taskTotalTarget(task) }}</span>
-                <span class="mini">This week: <strong>{{ weekCount(task, currentWeekIndex) }}</strong> / {{ task.targetPerWeek }}</span>
+                <span class="mini">{{ t('target') }}: <strong>{{ task.targetPerWeek }}</strong> {{ t('perWeek') }}</span>
+                <span class="mini">{{ t('done') }}: <strong>{{ taskDone(task) }}</strong> / {{ taskTotalTarget(task) }}</span>
+                <span class="mini">{{ t('thisWeek') }}: <strong>{{ weekCount(task, currentWeekIndex) }}</strong> / {{ task.targetPerWeek }}</span>
               </div>
 
               <div class="progress-track" style="height:7px;margin-bottom:14px">
@@ -474,7 +507,7 @@
 
               <div class="weeks" v-if="view==='weeks'">
                 <div class="week-cell" v-for="w in 13" :key="w">
-                  <div class="week-label">Week {{ w }}</div>
+                  <div class="week-label">{{ t('weekShort') }} {{ w }}</div>
                   <div class="week-dots" :class="{many: task.targetPerWeek > 4}">
                     <div class="dot-wrap" v-for="d in task.targetPerWeek" :key="d">
                       <button
@@ -482,8 +515,8 @@
                         :class="{done: isDone(task.id, w-1, d-1)}"
                         :style="dotStyle(task, isDone(task.id, w-1, d-1))"
                         @click="toggle(task.id, w-1, d-1)"
-                        :title="'Week ' + w + ', check-in ' + d"
-                        :aria-label="'Week ' + w + ', check-in ' + d"
+                        :title="t('weekCheckin', {w, d})"
+                        :aria-label="t('weekCheckin', {w, d})"
                         :aria-pressed="isDone(task.id, w-1, d-1)"
                       ></button>
                       <span class="dot-num">{{ d }}</span>
@@ -497,7 +530,7 @@
 
               <div v-else class="row" style="gap:8px">
                 <div v-for="w in 13" :key="w" style="flex:1;min-width:28px;text-align:center">
-                  <div style="height:46px;background:rgba(255,255,255,.07);border-radius:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)" :title="'Week '+w+': '+weekCount(task,w-1)+'/'+task.targetPerWeek">
+                  <div style="height:46px;background:rgba(255,255,255,.07);border-radius:8px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08)" ':title="t('weekShort')+' '+w+': '+weekCount(task,w-1)+'/'+task.targetPerWeek">
                     <div :style="{position:'absolute',bottom:0,left:0,right:0,height: Math.min(100,(weekCount(task,w-1)/task.targetPerWeek)*100)+'%', background: task.color || '#7dd3ff', opacity:.85, transition:'height .35s ease'}"></div>
                   </div>
                   <div style="font-size:9px;color:var(--muted2);margin-top:4px">{{ w }}</div>
@@ -509,11 +542,11 @@
           <!-- Empty state -->
           <div class="empty glass-soft mt-16" v-else>
             <div class="big">✨</div>
-            <h3>No tasks yet</h3>
-            <p>This is your clean 3-month slate. Add the habits you want to build, or import a ready-made plan.</p>
+            <h3>{{ t('noTasksYet') }}</h3>
+            <p>{{ t('emptyText') }}</p>
             <div class="empty-actions">
-              <button class="btn primary" @click="openTaskModal()">Create your first task</button>
-              <button class="btn" @click="openImport">Import from JSON</button>
+              <button class="btn primary" @click="openTaskModal()">{{ t('createFirst') }}</button>
+              <button class="btn" @click="openImport">{{ t('importJson') }}</button>
             </div>
           </div>
         </section>
@@ -521,31 +554,31 @@
         <section class="panel glass">
           <div class="panel-head">
             <div>
-              <h2 class="panel-title">Savings goal</h2>
-              <p class="panel-sub">Set a target, log what you save, and watch the chart grow.</p>
+              <h2 class="panel-title">{{ t('savingsGoal') }}</h2>
+              <p class="panel-sub">{{ t('savingsSub') }}</p>
             </div>
-            <button class="btn sm ghost" v-if="goal.enabled" @click="resetGoalConfirm" style="color:#fda4af">Reset</button>
+            <button class="btn sm ghost" v-if="goal.enabled" @click="resetGoalConfirm" style="color:#fda4af">{{ t('reset') }}</button>
           </div>
 
           <div v-if="!goal.enabled" class="empty glass-soft" style="padding:28px 18px">
             <div class="big">🎯</div>
-            <h3>Set a money goal</h3>
-            <p>Example: save 1,000,000,000 by a date you choose. Track every deposit.</p>
-            <button class="btn primary" @click="enableGoal">Create savings goal</button>
+            <h3>{{ t('setMoneyGoal') }}</h3>
+            <p>{{ t('goalExample') }}</p>
+            <button class="btn primary" @click="enableGoal">{{ t('createGoal') }}</button>
           </div>
 
           <div v-else>
             <div class="goal-hero glass-soft">
               <div>
-                <div class="label" style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">Saved so far</div>
+                <div class="label" style="font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ t('savedSoFar') }}</div>
                 <div class="goal-amount">{{ formatMoney(goal.saved) }} <span>{{ goal.currency }}</span></div>
-                <div class="goal-target">Target: {{ formatMoney(goal.target) }} {{ goal.currency }} · by {{ formatDate(goal.deadline) }}</div>
+                <div class="goal-target">{{ t('target') }}: {{ formatMoney(goal.target) }} {{ goal.currency }} · {{ t('by') }} {{ formatDate(goal.deadline) }}</div>
                 <div class="goal-target" style="margin-top:8px">
-                  <span v-if="goalRemaining > 0">Remaining: <b style="color:var(--text)">{{ formatMoney(goalRemaining) }}</b> · {{ goalDaysLeft }} days left</span>
-                  <span v-else style="color:#86efac;font-weight:700">Goal reached — amazing!</span>
+                  <span v-if="goalRemaining > 0">{{ t('remaining') }}: <b style="color:var(--text)">{{ formatMoney(goalRemaining) }}</b> · {{ t('daysLeftCount', {n: goalDaysLeft}) }}</span>
+                  <span v-else style="color:#86efac;font-weight:700">{{ t('goalReached') }}</span>
                 </div>
               </div>
-              <div class="ring-wrap" aria-label="Savings progress">
+              <div class="ring-wrap" :aria-label="t('savingsProgress')">
                 <svg width="110" height="110" viewBox="0 0 110 110">
                   <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
                   <circle cx="55" cy="55" r="48" fill="none" stroke="url(#gGrad)" stroke-width="10" stroke-linecap="round"
@@ -558,44 +591,44 @@
 
             <div class="goal-form">
               <div class="field">
-                <label for="g-target">Target amount</label>
+                <label for="g-target">{{ t('targetAmount') }}</label>
                 <input id="g-target" class="input" type="number" min="0" step="any" v-model.number="goal.target" @change="save">
               </div>
               <div class="field">
-                <label for="g-deadline">Target date</label>
+                <label for="g-deadline">{{ t('targetDate') }}</label>
                 <input id="g-deadline" class="input" type="date" v-model="goal.deadline" @change="save">
               </div>
               <div class="field">
-                <label for="g-currency">Currency label</label>
-                <input id="g-currency" class="input" type="text" v-model="goal.currency" placeholder="e.g. IRR, USD" @change="save">
+                <label for="g-currency">{{ t('currencyLabel') }}</label>
+                <input id="g-currency" class="input" type="text" v-model="goal.currency" :placeholder="t('currencyPlaceholder')" @change="save">
               </div>
               <div class="field">
-                <label for="g-name">Goal name (optional)</label>
-                <input id="g-name" class="input" type="text" v-model="goal.name" placeholder="e.g. My first billion" @change="save">
+                <label for="g-name">{{ t('goalName') }}</label>
+                <input id="g-name" class="input" type="text" v-model="goal.name" :placeholder="t('goalNamePlaceholder')" @change="save">
               </div>
             </div>
 
             <div class="divider"></div>
 
             <div class="field">
-              <label for="g-add">Add savings amount</label>
+              <label for="g-add">{{ t('addSavings') }}</label>
               <div class="row">
-                <input id="g-add" class="input" type="number" min="0" step="any" v-model.number="contributionAmount" placeholder="Amount you saved" style="flex:1" @keyup.enter="addContribution">
-                <button class="btn primary" @click="addContribution">Add</button>
+                <input id="g-add" class="input" type="number" min="0" step="any" v-model.number="contributionAmount" :placeholder="t('amountSaved')" style="flex:1" @keyup.enter="addContribution">
+                <button class="btn primary" @click="addContribution">{{ t('add') }}</button>
               </div>
-              <p class="hint">Log each deposit you make. The total and chart update automatically.</p>
+              <p class="hint">{{ t('logDeposit') }}</p>
             </div>
 
             <!-- Chart -->
             <div class="chart-wrap">
               <div class="chart-head">
                 <div>
-                  <div class="chart-title">Savings progress</div>
-                  <div class="chart-sub">Cumulative saved over time</div>
+                  <div class="chart-title">{{ t('savingsProgress') }}</div>
+                  <div class="chart-sub">{{ t('cumulativeSaved') }}</div>
                 </div>
-                <div class="chart-sub">{{ goal.contributions.length }} entries</div>
+                <div class="chart-sub">{{ t('entries', {n: goal.contributions.length}) }}</div>
               </div>
-              <svg v-if="chartPoints.length > 1" class="chart-svg" :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" aria-label="Savings chart">
+              <svg v-if="chartPoints.length > 1" class="chart-svg" :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" :aria-label="t('savingsChart')">
                 <defs>
                   <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="#6ee7ff"/><stop offset="100%" stop-color="#34d399"/>
@@ -608,7 +641,7 @@
                 <line v-for="g in 4" :key="g" x1="0" :y1="padT + (chartH/4)*g" :x2="W" :y2="padT + (chartH/4)*g" stroke="rgba(255,255,255,.08)" stroke-dasharray="4 4"/>
                 <!-- target line -->
                 <line v-if="goal.target > 0" x1="0" :y1="yFor(goal.target)" :x2="W" :y2="yFor(goal.target)" stroke="rgba(251,191,36,.5)" stroke-dasharray="6 5"/>
-                <text v-if="goal.target > 0" :x="W-4" :y="Math.max(12, yFor(goal.target)-6)" text-anchor="end" font-size="10" fill="rgba(251,191,36,.8)">Target</text>
+                <text v-if="goal.target > 0" :x="W-4" :y="Math.max(12, yFor(goal.target)-6)" text-anchor="end" font-size="10" fill="rgba(251,191,36,.8)">{{ t("target") }}</text>
                 <!-- area -->
                 <path :d="areaPath" fill="url(#areaGrad)"></path>
                 <!-- line -->
@@ -619,7 +652,7 @@
                 </g>
               </svg>
               <div v-else class="chart-empty">
-                Add at least two savings entries to see your progress chart.
+                {{ t('chartEmpty') }}
               </div>
             </div>
 
@@ -630,22 +663,22 @@
                   <div class="amt">+{{ formatMoney(c.amount) }} {{ goal.currency }}</div>
                   <div class="date">{{ formatDate(c.date) }}</div>
                 </div>
-                <button class="del" @click="removeContribution(c.id)" title="Remove entry" aria-label="Remove entry">✕</button>
+                <button class="del" @click="removeContribution(c.id)" :title="t('removeEntry')" :aria-label="t('removeEntry')">✕</button>
               </div>
             </div>
-            <p class="hint" v-if="goal.contributions.length > 6" style="text-align:center">Showing latest 6 of {{ goal.contributions.length }} entries.</p>
+            <p class="hint" v-if="goal.contributions.length > 6" style="text-align:center">{{ t('showingLatest', {n: goal.contributions.length}) }}</p>
           </div>
         </section>
       </div>
       <!-- Footer / credit -->
       <footer class="footer glass-soft">
         <div class="credit">
-          <div>Built by <strong>Mohammad Naeem Karimzadeh</strong></div>
-          <div>Email: <a href="mailto:naeemkarimzadeh@gmail.com">naeemkarimzadeh@gmail.com</a></div>
+          <div>{{ t('builtBy') }} <strong>Mohammad Naeem Karimzadeh</strong></div>
+          <div>{{ t('email') }}: <a href="mailto:naeemkarimzadeh@gmail.com">naeemkarimzadeh@gmail.com</a></div>
         </div>
         <div class="meta">
-          <div>Quarter — 3‑Month Task Manager</div>
-          <div style="margin-top:4px">Your data stays on this device.</div>
+          <div>{{ t('appName') }} — {{ t('appTagline') }}</div>
+          <div style="margin-top:4px">{{ t('localData') }}</div>
         </div>
       </footer>
     </div>
@@ -655,28 +688,28 @@
       <div class="modal glass" role="dialog" aria-modal="true" aria-label="Task form">
         <div class="modal-head">
           <div>
-            <h2>{{ taskModal.editing ? 'Edit task' : 'New task' }}</h2>
-            <p>Define a habit to track over the next 3 months (13 weeks).</p>
+            <h2>{{ taskModal.editing ? t('editTask') : t('newTask') }}</h2>
+            <p>{{ t('taskModalSub') }}</p>
           </div>
-          <button class="btn icon ghost" @click="closeTaskModal" aria-label="Close">✕</button>
+          <button class="btn icon ghost" @click="closeTaskModal" :aria-label="t('close')">✕</button>
         </div>
         <div class="form-grid">
           <div class="field full">
-            <label for="t-title">Task name *</label>
-            <input id="t-title" class="input" type="text" v-model.trim="taskModal.form.title" placeholder="e.g. Programming study" maxlength="80">
+            <label for="t-title">{{ t('taskName') }} *</label>
+            <input id="t-title" class="input" type="text" v-model.trim="taskModal.form.title" :placeholder="t('taskNamePlaceholder')" maxlength="80">
           </div>
           <div class="field full">
-            <label for="t-desc">Description (optional)</label>
-            <input id="t-desc" class="input" type="text" v-model.trim="taskModal.form.description" placeholder="A short note about this task" maxlength="140">
+            <label for="t-desc">{{ t('descriptionOptional') }}</label>
+            <input id="t-desc" class="input" type="text" v-model.trim="taskModal.form.description" :placeholder="t('descPlaceholder')" maxlength="140">
           </div>
           <div class="field">
-            <label for="t-target">Target per week *</label>
+            <label for="t-target">{{ t('targetPerWeek') }} *</label>
             <select id="t-target" class="input" v-model.number="taskModal.form.targetPerWeek">
-              <option v-for="n in 7" :key="n" :value="n">{{ n }} day{{ n>1?'s':'' }} / week</option>
+              <option v-for="n in 7" :key="n" :value="n">{{ n }} {{ n > 1 ? t('dayMany') : t('dayOne') }} {{ t('perWeek') }}</option>
             </select>
           </div>
           <div class="field">
-            <label for="t-color">Color</label>
+            <label for="t-color">{{ t('color') }}</label>
             <div class="row" style="gap:8px">
               <input id="t-color" class="input" type="color" v-model="taskModal.form.color" style="width:64px;padding:4px 6px;height:44px;flex:0 0 auto">
               <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -685,18 +718,18 @@
             </div>
           </div>
           <div class="field full">
-            <label for="t-icon">Icon</label>
+            <label for="t-icon">{{ t('icon') }}</label>
             <div class="row" style="gap:8px;flex-wrap:wrap">
               <button v-for="ic in icons" :key="ic.id" class="btn sm" :class="{primary: taskModal.form.icon===ic.id}" @click="taskModal.form.icon=ic.id" type="button" style="min-width:44px">
-                <span aria-hidden="true">{{ ic.glyph }}</span> <span style="font-size:11px">{{ ic.label }}</span>
+                <span aria-hidden="true">{{ ic.glyph }}</span> <span style="font-size:11px">{{ t(ic.key) }}</span>
               </button>
             </div>
           </div>
         </div>
-        <p class="hint">You can edit or delete tasks anytime. Check-ins are saved automatically on this device.</p>
+        <p class="hint">{{ t('taskModalHint') }}</p>
         <div class="modal-actions">
-          <button class="btn ghost" @click="closeTaskModal">Cancel</button>
-          <button class="btn primary" @click="saveTask">{{ taskModal.editing ? 'Save changes' : 'Add task' }}</button>
+          <button class="btn ghost" @click="closeTaskModal">{{ t('cancel') }}</button>
+          <button class="btn primary" @click="saveTask">{{ taskModal.editing ? t('saveChanges') : t('addTask') }}</button>
         </div>
       </div>
     </div>
@@ -706,25 +739,25 @@
       <div class="modal glass" role="dialog" aria-modal="true" aria-label="Install instructions">
         <div class="modal-head">
           <div>
-            <h2>Install the app</h2>
-            <p>Add Quarter to your home screen for an app-like experience.</p>
+            <h2>{{ t('installTitle') }}</h2>
+            <p>{{ t('installSub') }}</p>
           </div>
-          <button class="btn icon ghost" @click="installHelpOpen=false" aria-label="Close">✕</button>
+          <button class="btn icon ghost" @click="installHelpOpen=false" :aria-label="t('close')">✕</button>
         </div>
         <div class="glass-soft" style="padding:14px 16px;margin-bottom:10px">
-          <h3 style="margin:0 0 6px;font-size:14px">iPhone / iPad (Safari)</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted)">Tap the <b style="color:var(--text)">Share</b> button, then choose <b style="color:var(--text)">Add to Home Screen</b>.</p>
+          <h3 style="margin:0 0 6px;font-size:14px">{{ t('iosTitle') }}</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{{ t('iosText') }}</p>
         </div>
         <div class="glass-soft" style="padding:14px 16px;margin-bottom:10px">
-          <h3 style="margin:0 0 6px;font-size:14px">Android (Chrome)</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted)">Tap the menu <b style="color:var(--text)">⋮</b>, then choose <b style="color:var(--text)">Install app</b> or <b style="color:var(--text)">Add to Home screen</b>.</p>
+          <h3 style="margin:0 0 6px;font-size:14px">{{ t('androidTitle') }}</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{{ t('androidText') }}</p>
         </div>
         <div class="glass-soft" style="padding:14px 16px">
-          <h3 style="margin:0 0 6px;font-size:14px">Desktop (Chrome / Edge)</h3>
-          <p style="margin:0;font-size:13px;color:var(--muted)">Click the install icon in the address bar, or use the browser menu → <b style="color:var(--text)">Install Quarter</b>.</p>
+          <h3 style="margin:0 0 6px;font-size:14px">{{ t('desktopTitle') }}</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted)">{{ t('desktopText') }}</p>
         </div>
         <div class="modal-actions">
-          <button class="btn primary" @click="installHelpOpen=false">Got it</button>
+          <button class="btn primary" @click="installHelpOpen=false">{{ t('gotIt') }}</button>
         </div>
       </div>
     </div>
@@ -739,8 +772,8 @@
           </div>
         </div>
         <div class="modal-actions">
-          <button class="btn ghost" @click="confirmModal.open=false">Cancel</button>
-          <button class="btn danger" @click="confirmModal.onOk(); confirmModal.open=false">{{ confirmModal.okText || 'Delete' }}</button>
+          <button class="btn ghost" @click="confirmModal.open=false">{{ t('cancel') }}</button>
+          <button class="btn danger" @click="confirmModal.onOk(); confirmModal.open=false">{{ confirmModal.okText || t('delete') }}</button>
         </div>
       </div>
     </div>
@@ -781,15 +814,20 @@
           deadline: toISODate(addDays(start, 365)),
           contributions: [] // {id,amount,date}
         },
-        ui: { view: 'weeks' }
+        ui: { view: 'weeks', lang: 'en' }
       };
     }
 
     function toISODate(d){ const x=new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,10); }
-    function niceDate(iso){
+    function niceDate(iso, lang){
       if(!iso) return '—';
       const d = parseISO(iso);
-      return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+      const locale = lang === 'fa' ? 'fa-IR-u-ca-gregory-nu-latn' : 'en-US';
+      try{
+        return d.toLocaleDateString(locale, { month:'short', day:'numeric', year:'numeric' });
+      }catch(e){
+        return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+      }
     }
     function formatMoney(n){
       const num = Number(n) || 0;
@@ -837,6 +875,7 @@
       }
       out.ui = { ...d.ui, ...(s.ui && typeof s.ui === 'object' ? s.ui : {}) };
       if(!['weeks','compact'].includes(out.ui.view)) out.ui.view = 'weeks';
+      out.ui.lang = out.ui.lang === 'fa' ? 'fa' : 'en';
       return out;
     }
 
@@ -865,20 +904,141 @@
     }
 
     const ICONS = [
-      {id:'code', glyph:'💻', label:'Code'},
-      {id:'language', glyph:'🗣️', label:'Language'},
-      {id:'fitness', glyph:'💪', label:'Gym'},
-      {id:'cardio', glyph:'🏃', label:'Cardio'},
-      {id:'rocket', glyph:'🚀', label:'Build'},
-      {id:'book', glyph:'📚', label:'Read'},
-      {id:'leaf', glyph:'🥗', label:'Health'},
-      {id:'heart', glyph:'❤️', label:'Health+'},
-      {id:'star', glyph:'⭐', label:'Goal'},
-      {id:'sun', glyph:'☀️', label:'Morning'},
-      {id:'moon', glyph:'🌙', label:'Night'},
-      {id:'check', glyph:'✅', label:'Habit'}
+      {id:'code', glyph:'💻', key:'icCode'},
+      {id:'language', glyph:'🗣️', key:'icLanguage'},
+      {id:'fitness', glyph:'💪', key:'icGym'},
+      {id:'cardio', glyph:'🏃', key:'icCardio'},
+      {id:'rocket', glyph:'🚀', key:'icBuild'},
+      {id:'book', glyph:'📚', key:'icRead'},
+      {id:'leaf', glyph:'🥗', key:'icHealth'},
+      {id:'heart', glyph:'❤️', key:'icHealthPlus'},
+      {id:'star', glyph:'⭐', key:'icGoal'},
+      {id:'sun', glyph:'☀️', key:'icMorning'},
+      {id:'moon', glyph:'🌙', key:'icNight'},
+      {id:'check', glyph:'✅', key:'icHabit'}
     ];
     const PALETTE = ['#5b8def','#a78bfa','#34c759','#ff9f0a','#2dd4bf','#64d2ff','#30d158','#ff6482','#f59e0b','#22c55e','#06b6d4','#8b5cf6'];
+
+    const I18N = {
+      en: {
+        appName:'Quarter', appSubtitle:'Your 3-month personal task manager — focused, calm, consistent.',
+        appTagline:'3‑Month Task Manager', switchLanguage:'Switch language (English / فارسی)',
+        addTask:'Add task', import:'Import', export:'Export', clear:'Clear',
+        importTitle:'Import tasks from a JSON file', exportTitle:'Export all data as JSON', clearTitle:'Clear all local data',
+        installBannerTitle:'Install Quarter on your device',
+        installBannerText:'Get the full app experience — works offline, opens instantly, and keeps your data on this device.',
+        installApp:'Install app', howToInstall:'How to install', notNow:'Not now',
+        quarterProgress:'Quarter progress', checkinsDone:'{done} of {total} check-ins done',
+        thisWeek:'This week', weekOf13:'Week {w} of 13', activeTasks:'Active tasks',
+        trackingHabits:'Tracking your habits', noTasksYet:'No tasks yet', daysLeft:'Days left', inQuarter:'in this 3-month quarter',
+        yourPlan:'Your 3-month plan',
+        planSub:'Track daily actions across 13 weeks. Small check-ins, real progress. (3-month / 91-day window)',
+        weeks:'Weeks', compact:'Compact', quarter:'Quarter', start:'Start', end:'End',
+        daysPassed:'/ 91 days passed', overallCompletion:'Overall completion',
+        editTask:'Edit task', deleteTask:'Delete task', target:'Target', perWeek:'/ week', done:'Done',
+        weekShort:'Week', weekCheckin:'Week {w}, check-in {d}',
+        emptyText:'This is your clean 3-month slate. Add the habits you want to build, or import a ready-made plan.',
+        createFirst:'Create your first task', importJson:'Import from JSON',
+        savingsGoal:'Savings goal', savingsSub:'Set a target, log what you save, and watch the chart grow.',
+        reset:'Reset', setMoneyGoal:'Set a money goal',
+        goalExample:'Example: save 1,000,000,000 by a date you choose. Track every deposit.',
+        createGoal:'Create savings goal', savedSoFar:'Saved so far', by:'by',
+        remaining:'Remaining', daysLeftCount:'{n} days left', goalReached:'Goal reached — amazing!',
+        savingsProgress:'Savings progress', targetAmount:'Target amount', targetDate:'Target date',
+        currencyLabel:'Currency label', currencyPlaceholder:'e.g. IRR, USD',
+        goalName:'Goal name (optional)', goalNamePlaceholder:'e.g. My first billion',
+        addSavings:'Add savings amount', amountSaved:'Amount you saved', add:'Add',
+        logDeposit:'Log each deposit you make. The total and chart update automatically.',
+        cumulativeSaved:'Cumulative saved over time', entries:'{n} entries',
+        savingsChart:'Savings chart', chartEmpty:'Add at least two savings entries to see your progress chart.',
+        removeEntry:'Remove entry', showingLatest:'Showing latest 6 of {n} entries.',
+        builtBy:'Built by', email:'Email', localData:'Your data stays on this device.',
+        newTask:'New task', taskModalSub:'Define a habit to track over the next 3 months (13 weeks).',
+        close:'Close', taskName:'Task name', taskNamePlaceholder:'e.g. Programming study',
+        descriptionOptional:'Description (optional)', descPlaceholder:'A short note about this task',
+        targetPerWeek:'Target per week', dayOne:'day', dayMany:'days', color:'Color', icon:'Icon',
+        taskModalHint:'You can edit or delete tasks anytime. Check-ins are saved automatically on this device.',
+        cancel:'Cancel', saveChanges:'Save changes', delete:'Delete',
+        installTitle:'Install the app', installSub:'Add Quarter to your home screen for an app-like experience.',
+        iosTitle:'iPhone / iPad (Safari)', iosText:'Tap the Share button, then choose Add to Home Screen.',
+        androidTitle:'Android (Chrome)', androidText:'Tap the menu ⋮, then choose Install app or Add to Home screen.',
+        desktopTitle:'Desktop (Chrome / Edge)', desktopText:'Click the install icon in the address bar, or use the browser menu → Install Quarter.',
+        gotIt:'Got it',
+        askTaskName:'Please enter a task name.', taskUpdated:'Task updated.', taskAdded:'Task added.', taskDeleted:'Task deleted.',
+        exportDone:'Export downloaded.', importInvalid:'Could not import: invalid JSON file.',
+        importNoFormat:'Import file format not recognized.', imported:'{n} task(s) imported.', importNone:'No tasks found to import.',
+        goalCreated:'Savings goal created.', savingsAdded:'Savings added.', entryRemoved:'Entry removed.', goalReset:'Savings goal reset.',
+        allCleared:'All data cleared.', enterAmount:'Enter a valid amount.', appInstalled:'App installed.',
+        confirmDeleteTitle:'Delete task?', confirmDeleteMsg:'"{title}" and its check-ins will be removed. This cannot be undone.',
+        deleteTaskOk:'Delete task', confirmGoalTitle:'Reset savings goal?',
+        confirmGoalMsg:'This will remove the goal settings and all savings entries. Your tasks will not be affected.',
+        resetGoalOk:'Reset goal', confirmClearTitle:'Reset all data?',
+        confirmClearMsg:'This will remove all tasks, check-ins, and savings data from this device. Export a backup first if you may need it.',
+        resetAllOk:'Reset everything',
+        icCode:'Code', icLanguage:'Language', icGym:'Gym', icCardio:'Cardio', icBuild:'Build',
+        icRead:'Read', icHealth:'Health', icHealthPlus:'Health+', icGoal:'Goal', icMorning:'Morning',
+        icNight:'Night', icHabit:'Habit'
+      },
+      fa: {
+        appName:'کوارتر', appSubtitle:'مدیریت تسک‌های سه‌ماهه شخصی — متمرکز، آرام و پیوسته.',
+        appTagline:'مدیریت تسک سه‌ماهه', switchLanguage:'تغییر زبان (English / فارسی)',
+        addTask:'تسک جدید', import:'ایمپورت', export:'خروجی', clear:'پاک‌کردن',
+        importTitle:'ایمپورت تسک‌ها از فایل JSON', exportTitle:'ذخیره فایل پشتیبان JSON', clearTitle:'پاک‌کردن همه داده‌های محلی',
+        installBannerTitle:'کوارتر را روی دستگاهتان نصب کنید',
+        installBannerText:'تجربه کامل اپلیکیشن — بدون اینترنت کار می‌کند، سریع باز می‌شود و داده‌ها روی همین دستگاه می‌ماند.',
+        installApp:'نصب اپ', howToInstall:'راهنمای نصب', notNow:'بعداً',
+        quarterProgress:'پیشرفت فصل', checkinsDone:'{done} از {total} علامت ثبت شده',
+        thisWeek:'این هفته', weekOf13:'هفته {w} از ۱۳', activeTasks:'تسک‌های فعال',
+        trackingHabits:'در حال پیگیری عادت‌ها', noTasksYet:'هنوز تسکی نیست', daysLeft:'روز باقی‌مانده', inQuarter:'در این فصل سه‌ماهه',
+        yourPlan:'برنامه سه‌ماهه شما',
+        planSub:'پیگیری اقدامات روزانه در ۱۳ هفته. گام‌های کوچک، پیشرفت واقعی. (بازه ۳ ماهه / ۹۱ روز)',
+        weeks:'هفته‌ها', compact:'فشرده', quarter:'فصل', start:'شروع', end:'پایان',
+        daysPassed:'/ ۹۱ روز گذشته', overallCompletion:'تکمیل کلی',
+        editTask:'ویرایش تسک', deleteTask:'حذف تسک', target:'هدف', perWeek:'در هفته', done:'انجام‌شده',
+        weekShort:'هفته', weekCheckin:'هفته {w}، مورد {d}',
+        emptyText:'یه صفحه تمیز برای سه ماه شما. تسک‌هایی را که می‌خواهید بسازید اضافه کنید یا یک برنامه آماده ایمپورت نمایید.',
+        createFirst:'ساخت اولین تسک', importJson:'ایمپورت از JSON',
+        savingsGoal:'هدف پس‌انداز', savingsSub:'هدف تعیین کنید، مبالغ را ثبت کنید و رشد نمودار را ببینید.',
+        reset:'بازنشانی', setMoneyGoal:'تعیین هدف مالی',
+        goalExample:'مثلاً تا تاریخی که خودتان تعیین می‌کنید ۱ میلیارد جمع کنید. هر مبلغ را ثبت نمایید.',
+        createGoal:'ساخت هدف پس‌انداز', savedSoFar:'پس‌انداز شده تاکنون', by:'تا',
+        remaining:'باقی‌مانده', daysLeftCount:'{n} روز باقی', goalReached:'هدف رسید — عالی!',
+        savingsProgress:'پیشرفت پس‌انداز', targetAmount:'مبلغ هدف', targetDate:'تاریخ هدف',
+        currencyLabel:'واحد پول', currencyPlaceholder:'مثلاً IRR, USD',
+        goalName:'نام هدف (اختیاری)', goalNamePlaceholder:'مثلاً اولین میلیارد من',
+        addSavings:'افزودن مبلغ پس‌انداز', amountSaved:'مبلغی که پس‌انداز کردید', add:'افزودن',
+        logDeposit:'هر واریز را ثبت کنید. مجموع و نمودار به‌صورت خودکار به‌روز می‌شوند.',
+        cumulativeSaved:'مجموع پس‌انداز در طول زمان', entries:'{n} ورودی',
+        savingsChart:'نمودار پس‌انداز', chartEmpty:'برای دیدن نمودار، حداقل دو ورودی پس‌انداز اضافه کنید.',
+        removeEntry:'حذف ورودی', showingLatest:'نمایش ۶ ورودی آخر از {n} ورودی.',
+        builtBy:'ساخته‌شده توسط', email:'ایمیل', localData:'داده‌های شما روی همین دستگاه باقی می‌ماند.',
+        newTask:'تسک جدید', taskModalSub:'یک عادت برای ۳ ماه آینده (۱۳ هفته) تعریف کنید.',
+        close:'بستن', taskName:'نام تسک', taskNamePlaceholder:'مثلاً مطالعه برنامه‌نویسی',
+        descriptionOptional:'توضیحات (اختیاری)', descPlaceholder:'توضیح کوتاه درباره این تسک',
+        targetPerWeek:'هدف در هفته', dayOne:'روز', dayMany:'روز', color:'رنگ', icon:'آیکون',
+        taskModalHint:'هر زمان می‌توانید تسک را ویرایش یا حذف کنید. علامت‌ها به‌صورت خودکار روی این دستگاه ذخیره می‌شوند.',
+        cancel:'انصراف', saveChanges:'ذخیره تغییرات', delete:'حذف',
+        installTitle:'نصب اپلیکیشن', installSub:'کوارتر را به صفحه اصلی گوشی اضافه کنید تا مثل یک اپ واقعی کار کند.',
+        iosTitle:'آیفون / آیپد (Safari)', iosText:'روی دکمه Share بزنید، سپس Add to Home Screen را انتخاب کنید.',
+        androidTitle:'اندروید (Chrome)', androidText:'روی منوی ⋮ بزنید، سپس Install app یا Add to Home screen را انتخاب کنید.',
+        desktopTitle:'دسکتاپ (Chrome / Edge)', desktopText:'روی آیکون نصب در نوار آدرس کلیک کنید، یا از منو Install Quarter را انتخاب نمایید.',
+        gotIt:'متوجه شدم',
+        askTaskName:'لطفاً نام تسک را وارد کنید.', taskUpdated:'تسک به‌روزرسانی شد.', taskAdded:'تسک اضافه شد.', taskDeleted:'تسک حذف شد.',
+        exportDone:'فایل پشتیبان دانلود شد.', importInvalid:'ایمپورت ناموفق: فایل JSON معتبر نیست.',
+        importNoFormat:'فرمت فایل ایمپورت شناخته نشد.', imported:'{n} تسک ایمپورت شد.', importNone:'تسکی برای ایمپورت یافت نشد.',
+        goalCreated:'هدف پس‌انداز ساخته شد.', savingsAdded:'مبلغ اضافه شد.', entryRemoved:'ورودی حذف شد.', goalReset:'هدف پس‌انداز بازنشانی شد.',
+        allCleared:'همه داده‌ها پاک شد.', enterAmount:'مبلغ معتبری وارد کنید.', appInstalled:'اپ نصب شد.',
+        confirmDeleteTitle:'حذف تسک؟', confirmDeleteMsg:'«{title}» و همه علامت‌های آن حذف می‌شوند. این کار برگشت‌ناپذیر است.',
+        deleteTaskOk:'حذف تسک', confirmGoalTitle:'بازنشانی هدف پس‌انداز؟',
+        confirmGoalMsg:'تنظیمات هدف و همه ورودی‌های پس‌انداز پاک می‌شوند. تسک‌های شما تحت تأثیر قرار نمی‌گیرند.',
+        resetGoalOk:'بازنشانی هدف', confirmClearTitle:'پاک‌کردن همه داده‌ها؟',
+        confirmClearMsg:'همه تسک‌ها، علامت‌ها و داده‌های پس‌انداز روی این دستگاه پاک می‌شوند. در صورت نیاز ابتدا خروجی بگیرید.',
+        resetAllOk:'پاک‌کردن همه',
+        icCode:'کد', icLanguage:'زبان', icGym:'بدنسازی', icCardio:'هوازی', icBuild:'پروژه',
+        icRead:'مطالعه', icHealth:'تغذیه', icHealthPlus:'سلامت', icGoal:'هدف', icMorning:'صبح',
+        icNight:'شب', icHabit:'عادت'
+      }
+    };
 
     createApp({
       data(){
@@ -886,6 +1046,7 @@
         return {
           ...state,
           view: state.ui?.view || 'weeks',
+          lang: state.ui?.lang === 'fa' ? 'fa' : 'en',
           taskModal: { open:false, editing:false, editId:null, form:{ title:'', description:'', targetPerWeek:3, color:'#5b8def', icon:'star' } },
           confirmModal: { open:false, title:'', message:'', okText:'Delete', onOk:()=>{} },
           installHelpOpen: false,
@@ -899,14 +1060,16 @@
         };
       },
       computed:{
+        dict(){ return I18N[this.lang] || I18N.en; },
         quarterStartDate(){ return parseISO(this.quarterStart); },
         quarterEndDate(){ return addDays(this.quarterStartDate, 90); }, // 13 weeks = 91 days inclusive range, end is +90
         quarterLabel(){
           const s = this.quarterStartDate;
           const e = this.quarterEndDate;
           const sameYear = s.getFullYear() === e.getFullYear();
-          const sStr = s.toLocaleDateString('en-US', { month:'short', day:'numeric', year: sameYear ? undefined : 'numeric' });
-          const eStr = e.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+          const locale = this.lang === 'fa' ? 'fa-IR-u-ca-gregory-nu-latn' : 'en-US';
+          const sStr = s.toLocaleDateString(locale, { month:'short', day:'numeric', year: sameYear ? undefined : 'numeric' });
+          const eStr = e.toLocaleDateString(locale, { month:'short', day:'numeric', year:'numeric' });
           return sStr + ' – ' + eStr;
         },
         daysElapsed(){
@@ -988,13 +1151,30 @@
         }
       },
       methods:{
+        t(key, params){
+          let s = this.dict[key] !== undefined ? this.dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+          if(params){
+            for(const k in params) s = String(s).replaceAll('{' + k + '}', String(params[k]));
+          }
+          return s;
+        },
+        applyLang(){
+          document.documentElement.lang = this.lang;
+          document.documentElement.dir = this.lang === 'fa' ? 'rtl' : 'ltr';
+          document.title = this.lang === 'fa' ? 'کوارتر — مدیریت تسک سه‌ماهه' : 'Quarter — 3‑Month Task Manager';
+        },
+        toggleLang(){
+          this.lang = this.lang === 'en' ? 'fa' : 'en';
+          this.applyLang();
+          this.save();
+        },
         save(){
           const state = {
             version: 1,
             quarterStart: this.quarterStart,
             tasks: this.tasks,
             goal: this.goal,
-            ui: { view: this.view }
+            ui: { view: this.view, lang: this.lang }
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         },
@@ -1003,7 +1183,7 @@
           this.toasts.push({id,msg});
           setTimeout(()=>{ this.toasts = this.toasts.filter(t=>t.id!==id); }, 2800);
         },
-        formatDate(iso){ return niceDate(iso); },
+        formatDate(iso){ return niceDate(iso, this.lang); },
         formatMoney(n){ return formatMoney(n); },
         // tasks
         taskIcon(task){
@@ -1069,7 +1249,7 @@
         saveTask(){
           const f = this.taskModal.form;
           const title = (f.title||'').trim();
-          if(!title){ this.toast('Please enter a task name.'); return; }
+          if(!title){ this.toast(this.t('askTaskName')); return; }
           if(this.taskModal.editing){
             const t = this.tasks.find(x=>x.id===this.taskModal.editId);
             if(t){
@@ -1088,7 +1268,7 @@
                   t.checks[key] = arr;
                 }
               }
-              this.toast('Task updated.');
+              this.toast(this.t('taskUpdated'));
             }
           } else {
             const task = normalizeTask({
@@ -1101,7 +1281,7 @@
               checks: {}
             });
             this.tasks.push(task);
-            this.toast('Task added.');
+            this.toast(this.t('taskAdded'));
           }
           this.save();
           this.closeTaskModal();
@@ -1109,13 +1289,13 @@
         confirmDelete(task){
           this.confirmModal = {
             open: true,
-            title: 'Delete task?',
-            message: `"${task.title}" and its check-ins will be removed. This cannot be undone.`,
-            okText: 'Delete task',
+            title: this.t('confirmDeleteTitle'),
+            message: this.t('confirmDeleteMsg', {title: task.title}),
+            okText: this.t('deleteTaskOk'),
             onOk: () => {
               this.tasks = this.tasks.filter(t=>t.id!==task.id);
               this.save();
-              this.toast('Task deleted.');
+              this.toast(this.t('taskDeleted'));
             }
           };
         },
@@ -1135,7 +1315,7 @@
           a.download = 'quarter-backup-' + toISODate(new Date()) + '.json';
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-          this.toast('Export downloaded.');
+          this.toast(this.t('exportDone'));
         },
         openImport(){ this.$refs.importInput.click(); },
         async handleImport(e){
@@ -1148,7 +1328,7 @@
             this.applyImport(data);
           }catch(err){
             console.error(err);
-            this.toast('Could not import: invalid JSON file.');
+            this.toast(this.t('importInvalid'));
           }
         },
         applyImport(data){
@@ -1170,7 +1350,7 @@
             incomingGoal = data.goal;
             incomingQuarterStart = data.quarterStart;
           } else {
-            this.toast('Import file format not recognized.');
+            this.toast(this.t('importNoFormat'));
             return;
           }
 
@@ -1200,7 +1380,7 @@
           }
 
           this.save();
-          this.toast(added ? `Imported ${added} task${added>1?'s':''}.` : 'No tasks found to import.');
+          this.toast(added ? this.t('imported', {n: added}) : this.t('importNone'));
         },
 
         // Goal
@@ -1208,17 +1388,17 @@
           this.goal.enabled = true;
           if(!this.goal.deadline) this.goal.deadline = toISODate(addDays(new Date(), 365));
           this.save();
-          this.toast('Savings goal created.');
+          this.toast(this.t('goalCreated'));
         },
         addContribution(){
           const amount = Number(this.contributionAmount);
-          if(!Number.isFinite(amount) || amount <= 0){ this.toast('Enter a valid amount.'); return; }
+          if(!Number.isFinite(amount) || amount <= 0){ this.toast(this.t('enterAmount')); return; }
           const entry = { id: uid(), amount: amount, date: todayISO() };
           this.goal.contributions.push(entry);
           this.goal.saved = (Number(this.goal.saved)||0) + amount;
           this.contributionAmount = null;
           this.save();
-          this.toast('Savings added.');
+          this.toast(this.t('savingsAdded'));
         },
         removeContribution(id){
           const c = this.goal.contributions.find(x=>x.id===id);
@@ -1226,28 +1406,28 @@
           this.goal.contributions = this.goal.contributions.filter(x=>x.id!==id);
           this.goal.saved = Math.max(0, this.goal.contributions.reduce((a,x)=>a+Number(x.amount||0),0));
           this.save();
-          this.toast('Entry removed.');
+          this.toast(this.t('entryRemoved'));
         },
         resetGoalConfirm(){
           this.confirmModal = {
             open: true,
-            title: 'Reset savings goal?',
-            message: 'This will remove the goal settings and all savings entries. Your tasks will not be affected.',
-            okText: 'Reset goal',
+            title: this.t('confirmGoalTitle'),
+            message: this.t('confirmGoalMsg'),
+            okText: this.t('resetGoalOk'),
             onOk: () => {
               const start = startOfDay(new Date());
               this.goal = { enabled:false, name:'', target:1000000000, saved:0, currency:'IRR', deadline: toISODate(addDays(start,365)), contributions:[] };
               this.save();
-              this.toast('Savings goal reset.');
+              this.toast(this.t('goalReset'));
             }
           };
         },
         confirmClearAll(){
           this.confirmModal = {
             open: true,
-            title: 'Reset all data?',
-            message: 'This will remove all tasks, check-ins, and savings data from this device. Export a backup first if you may need it.',
-            okText: 'Reset everything',
+            title: this.t('confirmClearTitle'),
+            message: this.t('confirmClearMsg'),
+            okText: this.t('resetAllOk'),
             onOk: () => {
               const fresh = defaultState();
               this.quarterStart = fresh.quarterStart;
@@ -1255,7 +1435,7 @@
               this.goal = fresh.goal;
               this.view = fresh.ui.view;
               this.save();
-              this.toast('All data cleared.');
+              this.toast(this.t('allCleared'));
             }
           };
         },
@@ -1304,13 +1484,15 @@
           if(isIOS && !dismissed){
             this.showInstallBanner = true;
           }
-          window.addEventListener('appinstalled', ()=>{ this.showInstallBanner = false; this.installPromptEvent = null; this.toast('App installed.'); });
+          window.addEventListener('appinstalled', ()=>{ this.showInstallBanner = false; this.installPromptEvent = null; this.toast(this.t('appInstalled')); });
         }
       },
       watch:{
-        view(v){ this.ui = this.ui || {}; this.ui.view = v; this.save(); }
+        view(v){ this.ui = this.ui || {}; this.ui.view = v; this.save(); },
+        lang(){ this.applyLang(); }
       },
       mounted(){
+        this.applyLang();
         this.setupInstall();
         // Save initial normalized state (ensures shape)
         this.save();
