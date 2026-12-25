@@ -60,11 +60,55 @@
       .btn{backdrop-filter:none;-webkit-backdrop-filter:none}
       .noise{display:none}
     }
+    @media(max-width:700px){
+      .app{padding:12px 8px 32px}
+      .topbar{gap:10px;margin-bottom:12px}
+      .brand{gap:10px}
+      .logo{width:40px;height:40px;border-radius:12px;font-size:20px}
+      .brand h1{font-size:22px}
+      .brand p{font-size:11px}
+      .top-actions{gap:6px;width:100%}
+      .top-actions .btn{padding:8px 10px;font-size:12px}
+      .panel{padding:12px 10px;border-radius:16px}
+      .panel-head{gap:8px;margin-bottom:10px}
+      .panel-title{font-size:17px}
+      .panel-sub{font-size:11px}
+      .install-banner{padding:12px;margin-bottom:12px}
+      .footer{padding:12px;margin-top:16px}
+      .task-list{gap:10px}
+      .task-card{padding:10px 8px}
+      .task-top{gap:8px;margin-bottom:8px}
+      .task-name-wrap{gap:8px}
+      .task-icon{width:32px;height:32px;font-size:15px;border-radius:10px}
+      .task-title{font-size:14px}
+      .task-desc{font-size:11px}
+      .task-actions{gap:4px}
+      .btn.icon.sm{min-width:32px;padding:6px 8px}
+      .task-meta{gap:6px;margin-bottom:8px}
+      .mini{font-size:10px;padding:4px 7px}
+      .quarter-meta{gap:6px;margin-bottom:10px}
+      .pill{padding:6px 9px;font-size:11px}
+      .pill input{min-width:0 !important;width:106px}
+      .goal-hero{padding:12px;gap:10px}
+      .goal-amount{font-size:22px}
+      .goal-target{font-size:11px}
+      .ring-wrap{width:88px;height:88px}
+      .ring-wrap svg{width:88px;height:88px}
+      .ring-center{font-size:15px}
+      .chart-wrap{padding:10px}
+      .chart-svg{height:150px}
+      .modal-backdrop{padding:8px}
+      .modal{padding:14px;border-radius:16px;max-height:calc(100vh - 16px)}
+      .modal h2{font-size:19px}
+      .form-grid{gap:10px}
+      .toasts{bottom:10px}
+      .seg button{padding:6px 9px;font-size:11px}
+    }
     @media (prefers-reduced-motion: reduce){
       .orb{animation:none !important}
     }
 
-    .app{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+    .app{max-width:1180px;margin:0 auto;padding:24px 14px 48px;width:100%}
     /* Glass primitives */
     .glass{
       background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
@@ -117,18 +161,18 @@
 
     /* Stats */
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-    .stat{padding:18px 18px 16px;position:relative;overflow:hidden}
+    .stat{padding:16px;position:relative;overflow:hidden;min-width:0}
     .stat .label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
     .stat .value{font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
     .stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
     .stat .glow{position:absolute;right:-10px;top:-10px;width:90px;height:90px;border-radius:50%;filter:blur(18px);opacity:.7}
-    @media(max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px}.stat .value{font-size:24px}}
+    @media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px}.stat .label{font-size:10px}.stat .value{font-size:21px}.stat .sub{font-size:10px}}
 
     /* Layout */
-    .main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
-    @media(max-width:1020px){.main-grid{grid-template-columns:1fr}}
-    .panel{padding:20px}
+    .main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+    @media(max-width:1020px){.main-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+    .panel{padding:20px;min-width:0}
     .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
     .panel-title{margin:0;font-size:20px;font-weight:750;letter-spacing:-.01em}
     .panel-sub{margin:5px 0 0;font-size:13px;color:var(--muted)}
@@ -150,7 +194,7 @@
 
     /* Task list */
     .task-list{display:flex;flex-direction:column;gap:14px}
-    .task-card{padding:16px;transition:transform .2s ease, box-shadow .2s ease}
+    .task-card{padding:16px;min-width:0;transition:transform .2s ease, box-shadow .2s ease}
     .task-card:hover{transform:translateY(-2px)}
     .task-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
     .task-name-wrap{display:flex;gap:12px;align-items:flex-start;min-width:0}
@@ -166,7 +210,7 @@
     .mini strong{color:var(--text)}
 
     /* Week tracker */
-    .weeks{display:grid;grid-template-columns:repeat(13,minmax(78px,1fr));gap:8px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+    .weeks{display:grid;grid-template-columns:repeat(13,minmax(78px,1fr));gap:8px;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
     .week-cell{
       background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.08);border-radius:14px;
       padding:10px 8px 9px;text-align:center;min-width:78px;scroll-snap-align:start;
@@ -194,7 +238,7 @@
       .week-cell{min-width:84px;padding:10px 6px}
     }
     @media(max-width:560px){
-      .weeks{grid-template-columns:repeat(13,minmax(88px,1fr));gap:8px;margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}
+      .weeks{grid-template-columns:repeat(13,minmax(88px,1fr));gap:8px;margin:0}
       .week-cell{min-width:88px;padding:10px 6px 8px}
       .dot{width:26px;height:26px}
       .dot-wrap{width:30px}
